@@ -4,4 +4,4 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - Freyd_ZZ.g.autogen.md

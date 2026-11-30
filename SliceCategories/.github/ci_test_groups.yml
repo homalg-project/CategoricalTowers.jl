@@ -4,6 +4,9 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - DPO.g.autogen.md
       - IteratedInternalHom.g.md
+      - LazySliceCategory.g.autogen.md
+      - SliceCategory.g.autogen.md
+      - SliceCategoryOverTensorUnit.g.autogen.md
       - compatibility.tst.autogen.md
