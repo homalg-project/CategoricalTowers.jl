@@ -5,10 +5,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FpCategories v2026.10-01
-version = "0.1.16"
+# Transpiled from GAP's FpCategories v2026.12-01
+version = "0.1.17"
 
-# Current dependencies of GAP's FpCategories v2026.10-01
+# Current dependencies of GAP's FpCategories v2026.12-01
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   CAP >= 2025.11-03
