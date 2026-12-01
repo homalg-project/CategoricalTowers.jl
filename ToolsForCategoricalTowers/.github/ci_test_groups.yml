@@ -4,5 +4,7 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - DummyCategoryInDoctrines.g.autogen.md
+      - MorphismBetweenCoproducts.g.autogen.md
+      - MorphismBetweenDirectProducts.g.autogen.md
       - TerminalCategoryTopos.tst.autogen.md
