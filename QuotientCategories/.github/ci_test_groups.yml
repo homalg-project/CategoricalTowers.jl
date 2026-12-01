@@ -4,4 +4,4 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - quotient_category_of_left_presentations_by_projectives.g.autogen.md

@@ -4,10 +4,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's QuotientCategories v2026.11-01
-version = "0.2.7"
+# Transpiled from GAP's QuotientCategories v2026.12-01
+version = "0.2.8"
 
-# Current dependencies of GAP's QuotientCategories v2026.11-01
+# Current dependencies of GAP's QuotientCategories v2026.12-01
 # NeededOtherPackages:
 #   MatricesForHomalg >= 2026.04-01
 #   CAP >= 2026.04-02
