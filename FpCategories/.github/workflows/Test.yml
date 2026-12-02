@@ -25,7 +25,7 @@ jobs:
         # generated from .github/ci_test_groups.yml
         group:
           - group: "default"
-            files: ["AutoDocTests.tst.autogen.md", "HasFiniteNumberOfMacaulayMonomials.tst.autogen.md"]
+            files: ["CategoryFromDataTables.g.autogen.md", "CategoryFromNerveData.g.autogen.md", "Delta2.g.autogen.md", "FinQuiver.g.autogen.md", "HasFiniteNumberOfMacaulayMonomials.tst.autogen.md", "NerveTruncatedInDegree2AsFunctor.g.autogen.md", "PathCategory.g.autogen.md", "YonedaCompositionAsNaturalEpimorphism.g.autogen.md"]
         julia-version:
           - '1.12'
           - '1.13'
@@ -39,8 +39,6 @@ jobs:
         uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.julia-version }}
-      - name: Restore Julia cache
-        uses: julia-actions/cache@v2
       - name: Instantiate and test package
         run: julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
         env:

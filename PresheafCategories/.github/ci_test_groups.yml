@@ -4,4 +4,5 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - PreSheavesOfSkeletalFinSets.g.autogen.md
+      - TerminalCategory.g.autogen.md

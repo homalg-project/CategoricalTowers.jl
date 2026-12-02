@@ -1,8 +1,6 @@
 
-```jldoctest AutoDocTests
+```jldoctest Freyd_ZZ.g
 julia> using CAP, ToolsForCategoricalTowers, LocalesForCAP, MatricesForHomalg, AdditiveClosuresForCAP, FreydCategoriesForCAP, SubcategoriesForCAP
-
-julia> # extracted from examples/Freyd_ZZ.g
 
 julia> true
 true

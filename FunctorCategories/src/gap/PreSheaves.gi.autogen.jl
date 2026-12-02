@@ -1208,6 +1208,26 @@ end; # IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" )
 # =#
 
 ##
+@InstallMethod( AddAdditionalPrecompiledFunctionsToPreSheafCategory,
+    "for an algebroid defined by data tables, a category, and a presheaf category",
+    [ IsFpAlgebroidFromDataTables, IsCapCategory, IsPreSheafCategory ],
+    
+  function ( B, D, PSh )
+    local commutative_semiring;
+    
+    commutative_semiring = CommutativeSemiringOfLinearCategory( D );
+    
+    if (IsCategoryOfRows( D ) &&
+       IsHomalgRing( commutative_semiring ) &&
+       HasIsFieldForHomalg( commutative_semiring ) && IsFieldForHomalg( commutative_semiring ))
+        
+        ADD_FUNCTIONS_FOR_PreSheavesOfAlgebroidFromDataTablesInCategoryOfRowsPrecompiled( PSh );
+        
+    end;
+    
+end );
+
+##
 @InstallGlobalFunction( ADD_ADMISSIBLE_ALGEBROID_STRUCTURE_TO_PRESHEAF_CATEGORY,
   function ( PSh )
     local B, auxiliary_indices;

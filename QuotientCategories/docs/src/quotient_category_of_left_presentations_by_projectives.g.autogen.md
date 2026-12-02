@@ -1,8 +1,6 @@
 
-```jldoctest AutoDocTests
+```jldoctest quotient_category_of_left_presentations_by_projectives.g
 julia> using MatricesForHomalg, CAP, ToolsForCategoricalTowers, LinearAlgebraForCAP, ModulePresentationsForCAP, QuotientCategories
-
-julia> # extracted from examples/quotient_category_of_left_presentations_by_projectives.g
 
 julia> true
 true

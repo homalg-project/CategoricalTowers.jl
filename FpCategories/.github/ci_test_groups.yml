@@ -4,5 +4,11 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - CategoryFromDataTables.g.autogen.md
+      - CategoryFromNerveData.g.autogen.md
+      - Delta2.g.autogen.md
+      - FinQuiver.g.autogen.md
       - HasFiniteNumberOfMacaulayMonomials.tst.autogen.md
+      - NerveTruncatedInDegree2AsFunctor.g.autogen.md
+      - PathCategory.g.autogen.md
+      - YonedaCompositionAsNaturalEpimorphism.g.autogen.md

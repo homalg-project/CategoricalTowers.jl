@@ -5,10 +5,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FunctorCategories v2026.11-02
+# Transpiled from GAP's FunctorCategories v2026.12-01
 version = "0.1.0"
 
-# Current dependencies of GAP's FunctorCategories v2026.11-02
+# Current dependencies of GAP's FunctorCategories v2026.12-01
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   ToolsForHomalg >= 2026.04-01
@@ -20,7 +20,7 @@ version = "0.1.0"
 #   FreydCategoriesForCAP >= 2026.04-01
 #   ToolsForCategoricalTowers >= 2026.09-01
 #   Toposes >= 2025.12-02
-#   FinSetsForCAP >= 2025.12-08
+#   FinSetsForCAP >= 2026.11-01
 #   FpCategories >= 2026.09-03
 #   LocalesForCAP >= 2026.10-05
 #   PresheafCategories >= 2026.09-02
@@ -68,7 +68,7 @@ AdditiveClosuresForCAP = "~0.2.6"
 FreydCategoriesForCAP = "~0.2.2"
 ToolsForCategoricalTowers = "~0.1.12"
 Toposes = "~0.1.24"
-FinSetsForCAP = "~0.3.11"
+FinSetsForCAP = "~0.3.13"
 FpCategories = "~0.1.15"
 FpLinearCategories = "~0.2.6"
 LocalesForCAP = "~0.1.0"

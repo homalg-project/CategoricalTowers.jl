@@ -5,10 +5,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FpLinearCategories v2026.09-03
-version = "0.2.6"
+# Transpiled from GAP's FpLinearCategories v2026.12-01
+version = "0.2.7"
 
-# Current dependencies of GAP's FpLinearCategories v2026.09-03
+# Current dependencies of GAP's FpLinearCategories v2026.12-01
 # NeededOtherPackages:
 #   CAP >= 2026.07-03
 #   FpCategories >= 2026.09-02

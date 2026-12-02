@@ -4,4 +4,6 @@
 ci_test_groups:
   - group: default
     files:
-      - AutoDocTests.tst.autogen.md
+      - AlgebroidFromDataTables.g.autogen.md
+      - GroebnerBasisInLinearClosureOfPathCategory.g.autogen.md
+      - QuotientCategoryOfLinearClosureOfPathCategory.g.autogen.md

@@ -6,10 +6,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's SubcategoriesForCAP v2026.10-01
+# Transpiled from GAP's SubcategoriesForCAP v2026.12-01
 version = "0.1.0"
 
-# Current dependencies of GAP's SubcategoriesForCAP v2026.10-01
+# Current dependencies of GAP's SubcategoriesForCAP v2026.12-01
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   CAP >= 2026.04-02

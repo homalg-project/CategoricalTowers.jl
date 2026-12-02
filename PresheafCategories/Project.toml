@@ -5,10 +5,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's PresheafCategories v2026.09-02
-version = "0.1.7"
+# Transpiled from GAP's PresheafCategories v2026.12-01
+version = "0.1.8"
 
-# Current dependencies of GAP's PresheafCategories v2026.09-02
+# Current dependencies of GAP's PresheafCategories v2026.12-01
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   MatricesForHomalg >= 2026.04-01
