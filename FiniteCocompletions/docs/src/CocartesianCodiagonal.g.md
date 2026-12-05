@@ -9,9 +9,6 @@ true
 julia> true
 true
 
-julia> true
-true
-
 julia> Q = FinQuiver( "Q(a)[]" )
 FinQuiver( "Q(a)[]" )
 
@@ -24,12 +21,10 @@ julia> UC = FiniteStrictCoproductCompletion( C )
 FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )
 
 julia> a = UC.a
-<An object in
- FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
+<An object in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
 
 julia> aa = Coproduct( a, a )
-<An object in
- FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
+<An object in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
 
 julia> PrintObj( ObjectDatum( aa ) )
 [ 2, [ C.a, C.a ] ]
@@ -43,9 +38,7 @@ julia> HomStructure( a, aa )
 julia> hom_a_aa = MorphismsOfExternalHom( a, aa );
 
 julia> Perform( hom_a_aa, ViewObj )
-<A morphism in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
-<A morphism in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
-
+<A morphism in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )><A morphism in FiniteStrictCoproductCompletion( PathCategory( FinQuiver( "Q(a)[]" ) ) )>
 julia> hom_a_aa[1] == InjectionOfCofactorOfCoproduct( [ a, a ], 1 )
 true
 

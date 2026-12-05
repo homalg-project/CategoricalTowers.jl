@@ -11,11 +11,9 @@ julia> sFinSets =
 SkeletalFinSetsAsFiniteStrictCoproductCompletionOfTerminalCategory
 
 julia> Display( sFinSets )
-A CAP category with name
-SkeletalFinSetsAsFiniteStrictCoproductCompletionOfTerminalCategory:
+A CAP category with name SkeletalFinSetsAsFiniteStrictCoproductCompletionOfTerminalCategory:
 
-36 primitive operations were used to derive 175 operations for this category
-which algorithmically
+36 primitive operations were used to derive 175 operations for this category which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsEquippedWithHomomorphismStructure
@@ -65,7 +63,7 @@ julia> IsWellDefined( psi )
 true
 
 julia> Display( psi )
-[ 0,..., 6 ] ⱶ[ 0, 2, 1, 3, 2, 1, 3 ]→ [ 0,..., 3 ]
+{ 0,..., 6 } ⱶ[ 0, 2, 1, 3, 2, 1, 3 ]→ { 0,..., 3 }
 
 julia> ViewObj( MorphismDatum( psi ) )
 [ 0, 2, 1, 3, 2, 1, 3 ]
