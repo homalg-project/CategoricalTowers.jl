@@ -87,9 +87,9 @@ end );
     
     return @Concatenation(
                 RingName( coefficients_ring ),
-                "-algebroid( [",
+                "-algebroid( {",
                 o_string,
-                "][",
+                "}[",
                 gm_string,
                 "] ) defined by ",
                 StringGAP( NumberOfObjects( q ) ),
@@ -220,24 +220,24 @@ end );
     
     SetHomomorphismStructureOnObjectsRanks( A, ranks );
     
-    # [ [ hom(o_s, m_h:s_h -> t_h): hom(o_s, s_h) -> hom(o_s, t_h) ] ]_[s,h]
+    # [ [ hom(o_s, m_h:s_h -> t_h): hom(o_s, s_h) -> hom(o_s, t_h) ] ]_{s,h}
     hom_structure_objs_gmors = LazyHList( (1):(NumberOfObjects( q )),
                   s -> LazyHList( (1):(NumberOfMorphisms( q )),
                     h -> HomalgMatrix( input_data[4][s][h], ranks[s][IndicesOfSources( q )[h]], ranks[s][IndicesOfTargets( q )[h]], ring ) ) );
     
-    # [ [ [ [ hom(o_s, m:o_i -> o_j):hom(o_s, o_i) -> hom(o_s, o_j) ] ] ] ]_[s,i,j,m]
+    # [ [ [ [ hom(o_s, m:o_i -> o_j):hom(o_s, o_i) -> hom(o_s, o_j) ] ] ] ]_{s,i,j,m}
     hom_structure_objs_mors = LazyHList( (1):(NumberOfObjects( q )),
                                   s -> LazyHList( (1):(NumberOfObjects( q )),
                                     i -> LazyHList( (1):(NumberOfObjects( q )),
                                        j ->  LazyHList( input_data[3][i][j],
                                           indices -> Iterated( _ConcatenationLazyHLists_( [ LazyHList( [ 1 ], r -> HomalgIdentityMatrix( ranks[s][i], ring ) ), hom_structure_objs_gmors[s][indices] ] ), (a, b) -> a * b  ) ) ) ) );
     
-    # [ [ hom(m_h:s_h -> t_h, o_t): hom(t_h, o_t) -> hom(s_h, o_t) ] ]_[t,h]
+    # [ [ hom(m_h:s_h -> t_h, o_t): hom(t_h, o_t) -> hom(s_h, o_t) ] ]_{t,h}
     hom_structure_gmors_objs = LazyHList( (1):(NumberOfObjects( q )),
                   t -> LazyHList( (1):(NumberOfMorphisms( q )),
                     h -> HomalgMatrix( input_data[5][t][h], ranks[IndicesOfTargets( q )[h]][t], ranks[IndicesOfSources( q )[h]][t], ring ) ) );
     
-    # [ [ [ [ hom(m:o_i -> o_j, o_t):hom(o_j, o_t) -> hom(o_i, o_t) ] ] ] ]_[t,i,j,m]
+    # [ [ [ [ hom(m:o_i -> o_j, o_t):hom(o_j, o_t) -> hom(o_i, o_t) ] ] ] ]_{t,i,j,m}
     hom_structure_mors_objs = LazyHList( (1):(NumberOfObjects( q )),
                                   t -> LazyHList( (1):(NumberOfObjects( q )),
                                     i -> LazyHList( (1):(NumberOfObjects( q )),
