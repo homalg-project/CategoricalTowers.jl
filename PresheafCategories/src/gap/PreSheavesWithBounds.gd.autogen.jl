@@ -84,7 +84,7 @@ CapJitAddTypeSignature( "Target", [ IsPreSheafWithBoundsCategory ],
 end );
 
 #! @Description
-#!  The opposite $C^\mathrm[op]$ of the source category $C$ of the presheaf category <A>PSh</A>=<C>PSh</C>($C,V$).
+#!  The opposite $C^\mathrm{op}$ of the source category $C$ of the presheaf category <A>PSh</A>=<C>PSh</C>($C,V$).
 #! @Arguments Hom
 #! @Returns a &CAP; category
 @DeclareAttribute( "OppositeOfSource",

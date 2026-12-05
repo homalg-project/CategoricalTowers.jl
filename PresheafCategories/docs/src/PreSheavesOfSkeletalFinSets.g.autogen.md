@@ -51,13 +51,13 @@ julia> omega_phi = Y( omega )( phi )
 |8| → |4|
 
 julia> Display( omega_phi )
-[ 0,..., 7 ] ⱶ[ 0, 2, 0, 2, 1, 3, 1, 3 ]→ [ 0,..., 3 ]
+{ 0,..., 7 } ⱶ[ 0, 2, 0, 2, 1, 3, 1, 3 ]→ { 0,..., 3 }
 
 julia> phi_omega = Y( phi )( omega )
 |4| → |9|
 
 julia> Display( phi_omega )
-[ 0,..., 3 ] ⱶ[ 8, 6, 2, 0 ]→ [ 0,..., 8 ]
+{ 0,..., 3 } ⱶ[ 8, 6, 2, 0 ]→ { 0,..., 8 }
 
 julia> six1 = Y( FinSet( 6 ) )
 <An object in PreSheaves( SkeletalFinSets, SkeletalFinSets )>
@@ -75,12 +75,12 @@ julia> six1_on_mor = six1( UniversalMorphismIntoTerminalObject( FinSet( 3 ) ) )
 |6| → |216|
 
 julia> Display( six1_on_mor )
-[ 0,..., 5 ] ⱶ[ 0, 43, 86, 129, 172, 215 ]→ [ 0,..., 215 ]
+{ 0,..., 5 } ⱶ[ 0, 43, 86, 129, 172, 215 ]→ { 0,..., 215 }
 
 julia> six2_on_mor = six2( UniversalMorphismIntoTerminalObject( FinSet( 3 ) ) )
 |6| → |216|
 
 julia> Display( six2_on_mor )
-[ 0,..., 5 ] ⱶ[ 0, 7, 104, 111, 208, 215 ]→ [ 0,..., 215 ]
+{ 0,..., 5 } ⱶ[ 0, 7, 104, 111, 208, 215 ]→ { 0,..., 215 }
 
 ```
