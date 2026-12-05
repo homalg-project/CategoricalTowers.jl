@@ -48,39 +48,39 @@ julia> poc = PushoutComplement( lambda, mu )
 A morphism in the slice category given by: |4| → |8|
 
 julia> Display( poc )
-[ 0,..., 3 ] ⱶ[ 0, 1, 6, 7 ]→ [ 0,..., 7 ]
+{ 0,..., 3 } ⱶ[ 0, 1, 6, 7 ]→ { 0,..., 7 }
 
 A morphism in the slice category given by the above data
 
 julia> Display( Source( poc ) )
-[ 0,..., 3 ] ⱶ[ 1, 0, 1, 1 ]→ [ 0, 1 ]
+{ 0,..., 3 } ⱶ[ 1, 0, 1, 1 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
 julia> dpo = DPO( mu, lambda, rho );
 
 julia> Display( dpo[1] )
-[ 0,..., 3 ] ⱶ[ 0, 1, 2, 3 ]→ [ 0,..., 8 ]
+{ 0,..., 3 } ⱶ[ 0, 1, 2, 3 ]→ { 0,..., 8 }
 
 A morphism in the slice category given by the above data
 
 julia> Display( dpo[2] )
-[ 0,..., 6 ] ⱶ[ 0, 1, 4, 5, 6, 7, 8 ]→ [ 0,..., 8 ]
+{ 0,..., 6 } ⱶ[ 0, 1, 4, 5, 6, 7, 8 ]→ { 0,..., 8 }
 
 A morphism in the slice category given by the above data
 
 julia> Display( Target( dpo[1] ) )
-[ 0,..., 8 ] ⱶ[ 1, 0, 1, 1, 0, 1, 1, 0, 0 ]→ [ 0, 1 ]
+{ 0,..., 8 } ⱶ[ 1, 0, 1, 1, 0, 1, 1, 0, 0 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
 julia> Display( dpo[3] )
-[ 0,..., 3 ] ⱶ[ 0, 1, 6, 7 ]→ [ 0,..., 7 ]
+{ 0,..., 3 } ⱶ[ 0, 1, 6, 7 ]→ { 0,..., 7 }
 
 A morphism in the slice category given by the above data
 
 julia> Display( dpo[4] )
-[ 0, 1 ] ⱶ[ 0, 1 ]→ [ 0,..., 3 ]
+{ 0, 1 } ⱶ[ 0, 1 ]→ { 0,..., 3 }
 
 A morphism in the slice category given by the above data
 

@@ -66,7 +66,7 @@ julia> iota = UniversalMorphismFromInitialObject( o1 )
 A morphism in the slice category given by: |0| → |3|
 
 julia> Display( iota )
-∅ ⱶ[  ]→ [ 0, 1, 2 ]
+∅ ⱶ[  ]→ { 0, 1, 2 }
 
 A morphism in the slice category given by the above data
 
@@ -77,7 +77,7 @@ julia> tau = UniversalMorphismIntoTerminalObject( o2 )
 A morphism in the slice category given by: |4| → |2|
 
 julia> Display( tau )
-[ 0,..., 3 ] ⱶ[ 1, 0, 1, 0 ]→ [ 0, 1 ]
+{ 0,..., 3 } ⱶ[ 1, 0, 1, 0 ]→ { 0, 1 }
 
 A morphism in the slice category given by the above data
 
@@ -168,7 +168,7 @@ julia> H == List( th, m ->
 true
 
 julia> Display( o1 )
-[ 0, 1, 2 ] ⱶ[ 0, 1, 0 ]→ [ 0, 1 ]
+{ 0, 1, 2 } ⱶ[ 0, 1, 0 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -176,7 +176,7 @@ julia> Po1 = PowerObject( o1 )
 An object in the slice category given by: |6| → |2|
 
 julia> Display( Po1 )
-[ 0,..., 5 ] ⱶ[ 0, 0, 0, 0, 1, 1 ]→ [ 0, 1 ]
+{ 0,..., 5 } ⱶ[ 0, 0, 0, 0, 1, 1 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -187,7 +187,7 @@ julia> IsWellDefined( e_o1 )
 true
 
 julia> Display( e_o1 )
-[ 0,..., 9 ] ⱶ[ 0, 1, 0, 1, 2, 3, 0, 0, 1, 1 ]→ [ 0,..., 3 ]
+{ 0,..., 9 } ⱶ[ 0, 1, 0, 1, 2, 3, 0, 0, 1, 1 ]→ { 0,..., 3 }
 
 A morphism in the slice category given by the above data
 
@@ -195,7 +195,7 @@ julia> sing_o1 =  SingletonMorphism( o1 )
 A morphism in the slice category given by: |3| → |6|
 
 julia> Display( sing_o1 )
-[ 0, 1, 2 ] ⱶ[ 1, 5, 2 ]→ [ 0,..., 5 ]
+{ 0, 1, 2 } ⱶ[ 1, 5, 2 ]→ { 0,..., 5 }
 
 A morphism in the slice category given by the above data
 
@@ -203,7 +203,7 @@ julia> IsWellDefined( sing_o1 )
 true
 
 julia> Display( o2 )
-[ 0,..., 3 ] ⱶ[ 1, 0, 1, 0 ]→ [ 0, 1 ]
+{ 0,..., 3 } ⱶ[ 1, 0, 1, 0 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -211,7 +211,7 @@ julia> Po2 = PowerObject( o2 )
 An object in the slice category given by: |8| → |2|
 
 julia> Display( Po2 )
-[ 0,..., 7 ] ⱶ[ 0, 0, 0, 0, 1, 1, 1, 1 ]→ [ 0, 1 ]
+{ 0,..., 7 } ⱶ[ 0, 0, 0, 0, 1, 1, 1, 1 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -222,7 +222,7 @@ julia> IsWellDefined( e_o2 )
 true
 
 julia> Display( e_o2 )
-[ 0,..., 15 ] ⱶ[ 2, 3, 2, 3, 0, 1, 0, 1, 2, 2, 3, 3, 0, 0, 1, 1 ]→ [ 0,..., 3 ]
+{ 0,..., 15 } ⱶ[ 2, 3, 2, 3, 0, 1, 0, 1, 2, 2, 3, 3, 0, 0, 1, 1 ]→ { 0,..., 3 }
 
 A morphism in the slice category given by the above data
 
@@ -230,7 +230,7 @@ julia> sing_o2 =  SingletonMorphism( o2 )
 A morphism in the slice category given by: |4| → |8|
 
 julia> Display( sing_o2 )
-[ 0,..., 3 ] ⱶ[ 5, 1, 6, 2 ]→ [ 0,..., 7 ]
+{ 0,..., 3 } ⱶ[ 5, 1, 6, 2 ]→ { 0,..., 7 }
 
 A morphism in the slice category given by the above data
 
@@ -238,7 +238,7 @@ julia> IsWellDefined( sing_o2 )
 true
 
 julia> Display( m1 )
-[ 0, 1, 2 ] ⱶ[ 1, 0, 3 ]→ [ 0,..., 3 ]
+{ 0, 1, 2 } ⱶ[ 1, 0, 3 ]→ { 0,..., 3 }
 
 A morphism in the slice category given by the above data
 
@@ -246,7 +246,7 @@ julia> Pm1 = PowerObjectFunctorial( m1 )
 A morphism in the slice category given by: |8| → |6|
 
 julia> Display( Pm1 )
-[ 0,..., 7 ] ⱶ[ 0, 1, 2, 3, 4, 5, 4, 5 ]→ [ 0,..., 5 ]
+{ 0,..., 7 } ⱶ[ 0, 1, 2, 3, 4, 5, 4, 5 ]→ { 0,..., 5 }
 
 A morphism in the slice category given by the above data
 
@@ -254,7 +254,7 @@ julia> IsWellDefined( Pm1 )
 true
 
 julia> Display( m2 )
-[ 0,..., 3 ] ⱶ[ 1, 2, 1, 0 ]→ [ 0, 1, 2 ]
+{ 0,..., 3 } ⱶ[ 1, 2, 1, 0 ]→ { 0, 1, 2 }
 
 A morphism in the slice category given by the above data
 
@@ -262,7 +262,7 @@ julia> Pm2 = PowerObjectFunctorial( m2 )
 A morphism in the slice category given by: |6| → |8|
 
 julia> Display( Pm2 )
-[ 0,..., 5 ] ⱶ[ 0, 2, 1, 3, 4, 7 ]→ [ 0,..., 7 ]
+{ 0,..., 5 } ⱶ[ 0, 2, 1, 3, 4, 7 ]→ { 0,..., 7 }
 
 A morphism in the slice category given by the above data
 
@@ -273,7 +273,7 @@ julia> omega = SubobjectClassifier( S )
 An object in the slice category given by: |4| → |2|
 
 julia> Display( omega )
-[ 0,..., 3 ] ⱶ[ 0, 0, 1, 1 ]→ [ 0, 1 ]
+{ 0,..., 3 } ⱶ[ 0, 0, 1, 1 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -281,7 +281,7 @@ julia> o12 = DirectProduct( o1, o2 )
 An object in the slice category given by: |6| → |2|
 
 julia> Display( o12 )
-[ 0,..., 5 ] ⱶ[ 1, 0, 0, 1, 0, 0 ]→ [ 0, 1 ]
+{ 0,..., 5 } ⱶ[ 1, 0, 0, 1, 0, 0 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -302,7 +302,7 @@ julia> expo1o1 = Exponential( o1, o1 )
 An object in the slice category given by: |5| → |2|
 
 julia> Display( expo1o1 )
-[ 0,..., 4 ] ⱶ[ 0, 0, 0, 0, 1 ]→ [ 0, 1 ]
+{ 0,..., 4 } ⱶ[ 0, 0, 0, 0, 1 ]→ { 0, 1 }
 
 An object in the slice category given by the above data
 
@@ -310,7 +310,7 @@ julia> evo1o1 = CartesianLeftEvaluationMorphism( o1, o1 )
 A morphism in the slice category given by: |9| → |3|
 
 julia> Display( evo1o1 )
-[ 0,..., 8 ] ⱶ[ 0, 2, 0, 2, 1, 0, 0, 2, 2 ]→ [ 0, 1, 2 ]
+{ 0,..., 8 } ⱶ[ 0, 2, 0, 2, 1, 0, 0, 2, 2 ]→ { 0, 1, 2 }
 
 A morphism in the slice category given by the above data
 

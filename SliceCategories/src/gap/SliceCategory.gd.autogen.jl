@@ -147,7 +147,7 @@ end );
 
 #! @Description
 #!  The argument is an object $J \colon j \rightarrow 1$ in the slice category <A>S</A> over the tensor unit.
-#!  The output is the dual morphism $J^\vee \colon 1 \rightarrow \mathrm[\underline[Hom]](j,1)$ in the ambient category of <A>S</A>.
+#!  The output is the dual morphism $J^\vee \colon 1 \rightarrow \mathrm{\underline{Hom}}(j,1)$ in the ambient category of <A>S</A>.
 #! @Arguments J
 #! @Returns a &CAP; morphism
 @DeclareAttribute( "DualOverTensorUnit",
@@ -166,7 +166,7 @@ end );
 ####################################
 
 #! @Description
-#!  The natural morphism $I \to \mathrm[\underline[Hom]](J,I)$, where
+#!  The natural morphism $I \to \mathrm{\underline{Hom}}(J,I)$, where
 #!  <A>I</A> and <A>J</A> are objects in a slice category over the tensor unit.
 #! @Arguments J, I
 #! @Returns a morphism
