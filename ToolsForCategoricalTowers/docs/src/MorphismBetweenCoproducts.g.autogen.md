@@ -18,6 +18,7 @@ julia> Display( sFinSets )
 A CAP category with name SkeletalFinSets:
 
 68 primitive operations were used to derive 399 operations for this category which algorithmically
+* IsLocallyFiniteCategory
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsEquippedWithHomomorphismStructure
@@ -39,7 +40,7 @@ julia> beta = CocartesianBraiding( a, b )
 |5| → |5|
 
 julia> Display( beta )
-[ 0,..., 4 ] ⱶ[ 3, 4, 0, 1, 2 ]→ [ 0,..., 4 ]
+{ 0,..., 4 } ⱶ[ 3, 4, 0, 1, 2 ]→ { 0,..., 4 }
 
 julia> id_a = IdentityMorphism( a )
 |2| → |2|
@@ -63,6 +64,7 @@ julia> Display( W )
 A CAP category with name WrapperCategory( SkeletalFinSets ):
 
 370 primitive operations were used to derive 389 operations for this category which algorithmically
+* IsLocallyFiniteCategory
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsEquippedWithHomomorphismStructure
@@ -107,6 +109,7 @@ julia> Display( O )
 A CAP category with name Opposite( SkeletalFinSets ):
 
 294 primitive operations were used to derive 324 operations for this category which algorithmically
+* IsLocallyFiniteCategory
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsEquippedWithHomomorphismStructure

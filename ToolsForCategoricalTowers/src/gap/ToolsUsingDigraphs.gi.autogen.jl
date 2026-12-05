@@ -59,7 +59,7 @@ end );
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph doctrines[\n" );
+    Append( str, "digraph doctrines{\n" );
     Append( str, "rankdir=LR\n" );
     Append( str, "node [shape=rect fontsize=12]\n" );
     
@@ -79,7 +79,7 @@ end );
         end;
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     

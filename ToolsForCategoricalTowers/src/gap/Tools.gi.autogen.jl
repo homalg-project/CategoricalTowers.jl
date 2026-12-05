@@ -278,7 +278,7 @@ end );
             filters = [ "(generic object-filter of obj)" ];
         end;
         
-        Error( "ObjectDatum( C, obj ) does not lie in any of the filters [ IsCapCategoryCell, IsInt, IsBigInt ] and you need to either\n\n",
+        Error( "ObjectDatum( C, obj ) does not lie in any of the filters { IsCapCategoryCell, IsInt, IsBigInt } and you need to either\n\n",
                "add `obj` to `list_of_evaluatable_strings` or\n\n",
                "InstallMethod( DatumOfCellAsEvaluatableString, [ ", filters[1], ", IsList ], function( obj, list_of_evaluatable_strings ) ... end );\n\n" );
         

@@ -16,7 +16,7 @@
 #! to the category for the basic operation `BiasedRelativeWeakFiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt[BiasedRelativeWeakFiberProduct](arg2, arg3, arg4)$.
+#! $F: ( arg2, arg3, arg4 ) \mapsto \mathtt{BiasedRelativeWeakFiberProduct}(arg2, arg3, arg4)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddBiasedRelativeWeakFiberProduct",
@@ -35,7 +35,7 @@
 #! to the category for the basic operation `Colimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms ) \mapsto \mathtt[Colimit](objects, decorated_morphisms)$.
+#! $F: ( objects, decorated_morphisms ) \mapsto \mathtt{Colimit}(objects, decorated_morphisms)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddColimit",
@@ -54,7 +54,7 @@
 #! to the category for the basic operation `EmbeddingOfSumOfImagesOfAllMorphisms`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b ) \mapsto \mathtt[EmbeddingOfSumOfImagesOfAllMorphisms](a, b)$.
+#! $F: ( a, b ) \mapsto \mathtt{EmbeddingOfSumOfImagesOfAllMorphisms}(a, b)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddEmbeddingOfSumOfImagesOfAllMorphisms",
@@ -73,7 +73,7 @@
 #! to the category for the basic operation `InjectionOfCofactorOfColimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, k ) \mapsto \mathtt[InjectionOfCofactorOfColimit](objects, decorated_morphisms, k)$.
+#! $F: ( objects, decorated_morphisms, k ) \mapsto \mathtt{InjectionOfCofactorOfColimit}(objects, decorated_morphisms, k)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddInjectionOfCofactorOfColimit",
@@ -92,7 +92,7 @@
 #! to the category for the basic operation `InjectionOfCofactorOfColimitWithGivenColimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, k, P ) \mapsto \mathtt[InjectionOfCofactorOfColimitWithGivenColimit](objects, decorated_morphisms, k, P)$.
+#! $F: ( objects, decorated_morphisms, k, P ) \mapsto \mathtt{InjectionOfCofactorOfColimitWithGivenColimit}(objects, decorated_morphisms, k, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddInjectionOfCofactorOfColimitWithGivenColimit",
@@ -111,7 +111,7 @@
 #! to the category for the basic operation `IsWeakInitial`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( arg2 ) \mapsto \mathtt[IsWeakInitial](arg2)$.
+#! $F: ( arg2 ) \mapsto \mathtt{IsWeakInitial}(arg2)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddIsWeakInitial",
@@ -130,7 +130,7 @@
 #! to the category for the basic operation `IsWeakTerminal`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( arg2 ) \mapsto \mathtt[IsWeakTerminal](arg2)$.
+#! $F: ( arg2 ) \mapsto \mathtt{IsWeakTerminal}(arg2)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddIsWeakTerminal",
@@ -149,7 +149,7 @@
 #! to the category for the basic operation `Limit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms ) \mapsto \mathtt[Limit](objects, decorated_morphisms)$.
+#! $F: ( objects, decorated_morphisms ) \mapsto \mathtt{Limit}(objects, decorated_morphisms)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddLimit",
@@ -168,7 +168,7 @@
 #! to the category for the basic operation `MorphismBetweenCoproducts`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( source_diagram, pair, range_diagram ) \mapsto \mathtt[MorphismBetweenCoproducts](source_diagram, pair, range_diagram)$.
+#! $F: ( source_diagram, pair, range_diagram ) \mapsto \mathtt{MorphismBetweenCoproducts}(source_diagram, pair, range_diagram)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddMorphismBetweenCoproducts",
@@ -187,7 +187,7 @@
 #! to the category for the basic operation `MorphismBetweenCoproductsWithGivenCoproducts`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( S, source_diagram, pair, range_diagram, T ) \mapsto \mathtt[MorphismBetweenCoproductsWithGivenCoproducts](S, source_diagram, pair, range_diagram, T)$.
+#! $F: ( S, source_diagram, pair, range_diagram, T ) \mapsto \mathtt{MorphismBetweenCoproductsWithGivenCoproducts}(S, source_diagram, pair, range_diagram, T)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddMorphismBetweenCoproductsWithGivenCoproducts",
@@ -206,7 +206,7 @@
 #! to the category for the basic operation `MorphismBetweenDirectProducts`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( source_diagram, pair, range_diagram ) \mapsto \mathtt[MorphismBetweenDirectProducts](source_diagram, pair, range_diagram)$.
+#! $F: ( source_diagram, pair, range_diagram ) \mapsto \mathtt{MorphismBetweenDirectProducts}(source_diagram, pair, range_diagram)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddMorphismBetweenDirectProducts",
@@ -225,7 +225,7 @@
 #! to the category for the basic operation `MorphismBetweenDirectProductsWithGivenDirectProducts`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( S, source_diagram, pair, range_diagram, T ) \mapsto \mathtt[MorphismBetweenDirectProductsWithGivenDirectProducts](S, source_diagram, pair, range_diagram, T)$.
+#! $F: ( S, source_diagram, pair, range_diagram, T ) \mapsto \mathtt{MorphismBetweenDirectProductsWithGivenDirectProducts}(S, source_diagram, pair, range_diagram, T)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddMorphismBetweenDirectProductsWithGivenDirectProducts",
@@ -244,7 +244,7 @@
 #! to the category for the basic operation `MorphismOntoSumOfImagesOfAllMorphisms`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b ) \mapsto \mathtt[MorphismOntoSumOfImagesOfAllMorphisms](a, b)$.
+#! $F: ( a, b ) \mapsto \mathtt{MorphismOntoSumOfImagesOfAllMorphisms}(a, b)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddMorphismOntoSumOfImagesOfAllMorphisms",
@@ -263,7 +263,7 @@
 #! to the category for the basic operation `ProjectionInFactorOfLimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, k ) \mapsto \mathtt[ProjectionInFactorOfLimit](objects, decorated_morphisms, k)$.
+#! $F: ( objects, decorated_morphisms, k ) \mapsto \mathtt{ProjectionInFactorOfLimit}(objects, decorated_morphisms, k)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddProjectionInFactorOfLimit",
@@ -282,7 +282,7 @@
 #! to the category for the basic operation `ProjectionInFactorOfLimitWithGivenLimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, k, P ) \mapsto \mathtt[ProjectionInFactorOfLimitWithGivenLimit](objects, decorated_morphisms, k, P)$.
+#! $F: ( objects, decorated_morphisms, k, P ) \mapsto \mathtt{ProjectionInFactorOfLimitWithGivenLimit}(objects, decorated_morphisms, k, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddProjectionInFactorOfLimitWithGivenLimit",
@@ -301,7 +301,7 @@
 #! to the category for the basic operation `ProjectionOfBiasedRelativeWeakFiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b, c ) \mapsto \mathtt[ProjectionOfBiasedRelativeWeakFiberProduct](a, b, c)$.
+#! $F: ( a, b, c ) \mapsto \mathtt{ProjectionOfBiasedRelativeWeakFiberProduct}(a, b, c)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddProjectionOfBiasedRelativeWeakFiberProduct",
@@ -320,7 +320,7 @@
 #! to the category for the basic operation `ProjectionOfBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b, c, P ) \mapsto \mathtt[ProjectionOfBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct](a, b, c, P)$.
+#! $F: ( a, b, c, P ) \mapsto \mathtt{ProjectionOfBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct}(a, b, c, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddProjectionOfBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct",
@@ -339,7 +339,7 @@
 #! to the category for the basic operation `RelativeLift`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( beta, alpha, nu ) \mapsto \mathtt[RelativeLift](beta, alpha, nu)$.
+#! $F: ( beta, alpha, nu ) \mapsto \mathtt{RelativeLift}(beta, alpha, nu)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddRelativeLift",
@@ -358,7 +358,7 @@
 #! to the category for the basic operation `SumOfImagesOfAllMorphisms`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( arg2, arg3 ) \mapsto \mathtt[SumOfImagesOfAllMorphisms](arg2, arg3)$.
+#! $F: ( arg2, arg3 ) \mapsto \mathtt{SumOfImagesOfAllMorphisms}(arg2, arg3)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddSumOfImagesOfAllMorphisms",
@@ -377,7 +377,7 @@
 #! to the category for the basic operation `UniversalMorphismFromColimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, T, tau ) \mapsto \mathtt[UniversalMorphismFromColimit](objects, decorated_morphisms, T, tau)$.
+#! $F: ( objects, decorated_morphisms, T, tau ) \mapsto \mathtt{UniversalMorphismFromColimit}(objects, decorated_morphisms, T, tau)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismFromColimit",
@@ -396,7 +396,7 @@
 #! to the category for the basic operation `UniversalMorphismFromColimitWithGivenColimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, T, tau, P ) \mapsto \mathtt[UniversalMorphismFromColimitWithGivenColimit](objects, decorated_morphisms, T, tau, P)$.
+#! $F: ( objects, decorated_morphisms, T, tau, P ) \mapsto \mathtt{UniversalMorphismFromColimitWithGivenColimit}(objects, decorated_morphisms, T, tau, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismFromColimitWithGivenColimit",
@@ -415,7 +415,7 @@
 #! to the category for the basic operation `UniversalMorphismIntoBiasedRelativeWeakFiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b, c, t ) \mapsto \mathtt[UniversalMorphismIntoBiasedRelativeWeakFiberProduct](a, b, c, t)$.
+#! $F: ( a, b, c, t ) \mapsto \mathtt{UniversalMorphismIntoBiasedRelativeWeakFiberProduct}(a, b, c, t)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismIntoBiasedRelativeWeakFiberProduct",
@@ -434,7 +434,7 @@
 #! to the category for the basic operation `UniversalMorphismIntoBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( a, b, c, t, P ) \mapsto \mathtt[UniversalMorphismIntoBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct](a, b, c, t, P)$.
+#! $F: ( a, b, c, t, P ) \mapsto \mathtt{UniversalMorphismIntoBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct}(a, b, c, t, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismIntoBiasedRelativeWeakFiberProductWithGivenBiasedRelativeWeakFiberProduct",
@@ -453,7 +453,7 @@
 #! to the category for the basic operation `UniversalMorphismIntoLimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, T, tau ) \mapsto \mathtt[UniversalMorphismIntoLimit](objects, decorated_morphisms, T, tau)$.
+#! $F: ( objects, decorated_morphisms, T, tau ) \mapsto \mathtt{UniversalMorphismIntoLimit}(objects, decorated_morphisms, T, tau)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismIntoLimit",
@@ -472,7 +472,7 @@
 #! to the category for the basic operation `UniversalMorphismIntoLimitWithGivenLimit`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( objects, decorated_morphisms, T, tau, P ) \mapsto \mathtt[UniversalMorphismIntoLimitWithGivenLimit](objects, decorated_morphisms, T, tau, P)$.
+#! $F: ( objects, decorated_morphisms, T, tau, P ) \mapsto \mathtt{UniversalMorphismIntoLimitWithGivenLimit}(objects, decorated_morphisms, T, tau, P)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddUniversalMorphismIntoLimitWithGivenLimit",
