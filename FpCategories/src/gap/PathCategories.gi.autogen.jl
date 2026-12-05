@@ -559,7 +559,7 @@ end );
                       if (label[2] == 1)
                         return label[1];
                       else
-                        return @Concatenation( label[1], "^[", StringGAP( label[2] ), "]" );
+                        return @Concatenation( label[1], "^{", StringGAP( label[2] ), "}" );
                       end;
                       
                     end ), " " );
@@ -573,9 +573,9 @@ end );
     else
       
       return @Concatenation(
-                "[", LaTeXOutput( Source( alpha ) ), "]-\\left(",
-                "[", string, "]\\right)\\rightarrow",
-                "[", LaTeXOutput( Target( alpha ) ), "]" );
+                "{", LaTeXOutput( Source( alpha ) ), "}-\\left(",
+                "{", string, "}\\right)\\rightarrow",
+                "{", LaTeXOutput( Target( alpha ) ), "}" );
     
     end;
     

@@ -174,10 +174,10 @@ julia> HomStructure( C1, C0 )
 |1|
 
 julia> Display( HomStructure( s ) )
-[ 0 ] ⱶ[ 0 ]→ [ 0, 1 ]
+{ 0 } ⱶ[ 0 ]→ { 0, 1 }
 
 julia> Display( HomStructure( t ) )
-[ 0 ] ⱶ[ 1 ]→ [ 0, 1 ]
+{ 0 } ⱶ[ 1 ]→ { 0, 1 }
 
 julia> HomStructure( Source( s ), Target( s ), HomStructure( s ) ) == s
 true
@@ -186,32 +186,32 @@ julia> HomStructure( Source( t ), Target( t ), HomStructure( t ) ) == t
 true
 
 julia> Display( HomStructure( s, t ) )
-[ 0 ] ⱶ[ 1 ]→ [ 0, 1 ]
+{ 0 } ⱶ[ 1 ]→ { 0, 1 }
 
 julia> Display( HomStructure( t, s ) )
-[ 0 ] ⱶ[ 0 ]→ [ 0, 1 ]
+{ 0 } ⱶ[ 0 ]→ { 0, 1 }
 
 julia> Display( HomStructure( sigma, tau ) )
-[ 0, 1, 2 ] ⱶ[ 2, 2, 2 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 2, 2, 2 ]→ { 0, 1, 2 }
 
 julia> Display( HomStructure(
                 PreCompose( Delta1.id, Delta1.s ),
                 PreCompose( Delta1.id, Delta1.t ) ) )
-[ 0, 1, 2 ] ⱶ[ 2, 2, 2 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 2, 2, 2 ]→ { 0, 1, 2 }
 
 julia> Display( HomStructure( tau, sigma ) )
-[ 0, 1, 2 ] ⱶ[ 1, 1, 1 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 1, 1, 1 ]→ { 0, 1, 2 }
 
 julia> Display( HomStructure(
                 PreCompose( Delta1.id, Delta1.t ),
                 PreCompose( Delta1.id, Delta1.s ) ) )
-[ 0, 1, 2 ] ⱶ[ 1, 1, 1 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 1, 1, 1 ]→ { 0, 1, 2 }
 
 julia> Display( HomStructure( tau, idC1 ) )
-[ 0, 1, 2 ] ⱶ[ 2, 1, 2 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 2, 1, 2 ]→ { 0, 1, 2 }
 
 julia> Display( HomStructure( idC1, idC1 ) )
-[ 0, 1, 2 ] ⱶ[ 0, 1, 2 ]→ [ 0, 1, 2 ]
+{ 0, 1, 2 } ⱶ[ 0, 1, 2 ]→ { 0, 1, 2 }
 
 julia> mors = SetOfMorphisms( C );
 

@@ -44,24 +44,24 @@ julia> ApplyFunctor( N, Delta2op.C0 )
 |3|
 
 julia> Display( ApplyFunctor( N, Delta2op.C0 ) )
-[ 0, 1, 2 ]
+{ 0, 1, 2 }
 
 julia> ApplyFunctor( N, Delta2op.C1 )
 |31|
 
 julia> Display( ApplyFunctor( N, Delta2op.C1 ) )
-[ 0,..., 30 ]
+{ 0,..., 30 }
 
 julia> ApplyFunctor( N, Delta2op.C2 )
 |393|
 
 julia> Display( ApplyFunctor( N, Delta2op.C2 ) )
-[ 0,..., 392 ]
+{ 0,..., 392 }
 
 julia> ApplyFunctor( N, Delta2op.id )
 |3| → |31|
 
 julia> Display( ApplyFunctor( N, Delta2op.id ) )
-[ 0, 1, 2 ] ⱶ[ 0, 5, 21 ]→ [ 0,..., 30 ]
+{ 0, 1, 2 } ⱶ[ 0, 5, 21 ]→ { 0,..., 30 }
 
 ```
