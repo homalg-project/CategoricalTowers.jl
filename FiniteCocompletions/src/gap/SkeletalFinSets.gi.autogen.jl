@@ -233,14 +233,14 @@ end );
     if (l == 0)
         return "∅";
     elseif (l == 1)
-        return "[ 0 ]";
+        return "{ 0 }";
     elseif (l == 2)
-        return "[ 0, 1 ]";
+        return "{ 0, 1 }";
     elseif (l == 3)
-        return "[ 0, 1, 2 ]";
+        return "{ 0, 1, 2 }";
     end;
     
-    return @Concatenation( "[ 0,..., ", StringGAP( l - 1 ), " ]" );
+    return @Concatenation( "{ 0,..., ", StringGAP( l - 1 ), " }" );
     
 end );
 

@@ -5,24 +5,24 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FunctorCategories v2026.12-01
-version = "0.1.0"
+# Transpiled from GAP's FunctorCategories v2026.12-03
+version = "0.1.1"
 
-# Current dependencies of GAP's FunctorCategories v2026.12-01
+# Current dependencies of GAP's FunctorCategories v2026.12-03
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   ToolsForHomalg >= 2026.04-01
 #   RingsForHomalg >= 2020.02.04
-#   CAP >= 2026.05-07
+#   CAP >= 2026.12-03
 #   MonoidalCategories >= 2026.06-01
 #   CartesianCategories >= 2026.06-01
 #   LinearAlgebraForCAP >= 2026.04-02
 #   FreydCategoriesForCAP >= 2026.04-01
 #   ToolsForCategoricalTowers >= 2026.09-01
 #   Toposes >= 2025.12-02
-#   FinSetsForCAP >= 2026.11-01
+#   FinSetsForCAP >= 2026.12-02
 #   FpCategories >= 2026.09-03
-#   LocalesForCAP >= 2026.10-05
+#   LocalesForCAP >= 2026.12-03
 #   PresheafCategories >= 2026.09-02
 #   FiniteCocompletions >= 2026.09-01
 #   Algebroids >= 2026.09-02
@@ -58,7 +58,7 @@ GeneralizedMorphismsForCAP = "7d31831b-b58f-4001-85d4-aa36a35a28ea"
 
 [compat]
 MatricesForHomalg = "~0.1.12"
-CAP = "~0.8.17"
+CAP = "~0.8.26"
 MonoidalCategories = "~0.3.0"
 CartesianCategories = "~0.4.0"
 QuotientCategories = "~0.2.6"
@@ -68,14 +68,14 @@ AdditiveClosuresForCAP = "~0.2.6"
 FreydCategoriesForCAP = "~0.2.2"
 ToolsForCategoricalTowers = "~0.1.12"
 Toposes = "~0.1.24"
-FinSetsForCAP = "~0.3.13"
+FinSetsForCAP = "~0.4"
 FpCategories = "~0.1.15"
-FpLinearCategories = "~0.2.6"
-LocalesForCAP = "~0.1.0"
-FiniteCocompletions = "~0.1.0"
+FpLinearCategories = "~0.2.8"
+LocalesForCAP = "~0.1.1"
+FiniteCocompletions = "~0.1.1"
 PresheafCategories = "~0.1.7"
-SubcategoriesForCAP = "~0.1.0"
-SliceCategories = "0.1"
+SubcategoriesForCAP = "~0.1.1"
+SliceCategories = "~0.1.1"
 GeneralizedMorphismsForCAP = "~0.1.0"
 julia = "1.12"
 

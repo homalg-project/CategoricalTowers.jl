@@ -452,23 +452,23 @@
                                      1 ) ],
                              range );
         
-        ## [φ₁] ×ₜₛ Hom(r₁,-) ×ₜₛ Hom(-,-) ↪ C₃
+        ## {φ₁} ×ₜₛ Hom(r₁,-) ×ₜₛ Hom(-,-) ↪ C₃
         phi_1xC2 = ProjectionInFactorOfFiberProduct( V,
                             [ pss, MorphismDatum( C, phi_1 ) ],
                             1 );
         
-        ## Hom(-,-) ×ₜₛ Hom(-,s₂) ×ₜₛ [φ₂] ↪ C₃
+        ## Hom(-,-) ×ₜₛ Hom(-,s₂) ×ₜₛ {φ₂} ↪ C₃
         C2xphi_2 = ProjectionInFactorOfFiberProduct( V,
                             [ ptt, MorphismDatum( C, phi_2 ) ],
                             1 );
         
-        ## ι: [φ₁] ×ₜₛ Hom(r₁,s₂) ×ₜₛ [φ₂] ↪ C₃ → C₁
+        ## ι: {φ₁} ×ₜₛ Hom(r₁,s₂) ×ₜₛ {φ₂} ↪ C₃ → C₁
         iota = PreCompose( V,
                         MorphismFromFiberProductToSink( V,
                                 [ phi_1xC2, C2xphi_2 ] ),
                         mumu );
         
-        ## [φ₁] ×ₜₛ Hom(r₁,s₂) ×ₜₛ [φ₂] → Hom(s₁,r₂)
+        ## {φ₁} ×ₜₛ Hom(r₁,s₂) ×ₜₛ {φ₂} → Hom(s₁,r₂)
         return LiftAlongMonomorphism( V,
                        Hom_s1_r2,
                        iota );
@@ -1105,8 +1105,8 @@ end );
     end;
     
     return @Concatenation(
-                   "[", LaTeXOutput( Source( mor ) ), "]",
-                   "-\\left[[", s, "]\\right]\\rightarrow",
-                   "[", LaTeXOutput( Target( mor ) ), "]" );
+                   "{", LaTeXOutput( Source( mor ) ), "}",
+                   "-\\left[{", s, "}\\right]\\rightarrow",
+                   "{", LaTeXOutput( Target( mor ) ), "}" );
     
 end );

@@ -41,25 +41,25 @@ julia> N.C0
 |3|
 
 julia> Display( N.C0 )
-[ 0, 1, 2 ]
+{ 0, 1, 2 }
 
 julia> N.C1
 |31|
 
 julia> Display( N.C1 )
-[ 0,..., 30 ]
+{ 0,..., 30 }
 
 julia> N.C2
 |393|
 
 julia> Display( N.C2 )
-[ 0,..., 392 ]
+{ 0,..., 392 }
 
 julia> N.id
 |3| → |31|
 
 julia> Display( N.id )
-[ 0, 1, 2 ] ⱶ[ 0, 5, 21 ]→ [ 0,..., 30 ]
+{ 0, 1, 2 } ⱶ[ 0, 5, 21 ]→ { 0,..., 30 }
 
 julia> PSh = CapCategory( N )
 PreSheaves( PathCategory( FinQuiver( "Delta(C0,C1,C2)[id:C1→C0,

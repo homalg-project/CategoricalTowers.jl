@@ -748,24 +748,24 @@ end );
     o = Length( objs );
     m = Length( mors );
     
-    ## [ [ Hom(a, c) ]_[a ∈ B] ]_[c ∈ B]:
+    ## [ [ Hom(a, c) ]_{a ∈ B} ]_{c ∈ B}:
     Hom2 = List( objs, c ->
                   List( objs, a ->
                         HomomorphismStructureOnObjects( B, a, c ) ) );
     
-    ## [ [ [ ( Hom(a, b), Hom(b, c) ) ]_[b ∈ B] ]_[a ∈ B] ]_[c ∈ B]:
+    ## [ [ [ ( Hom(a, b), Hom(b, c) ) ]_{b ∈ B} ]_{a ∈ B} ]_{c ∈ B}:
     hom3 = List( (1):(o), c ->
                   List( (1):(o), a ->
                         List( (1):(o), b ->
                               [ Hom2[b][a], Hom2[c][b] ] ) ) );
     
-    ## [ [ [ Hom(a, b) × Hom(b, c) ]_[b ∈ B] ]_[a ∈ B] ]_[c ∈ B]:
+    ## [ [ [ Hom(a, b) × Hom(b, c) ]_{b ∈ B} ]_{a ∈ B} ]_{c ∈ B}:
     Hom3 = List( (1):(o), c ->
                   List( (1):(o), a ->
                         List( (1):(o), b ->
                               DirectProduct( sFinSets, hom3[c][a][b] ) ) ) );
     
-    ## [ [ Hom(a, b) × Hom(b, c) ]_[a, b ∈ B] ]_[c ∈ B]:
+    ## [ [ Hom(a, b) × Hom(b, c) ]_{a, b ∈ B} ]_{c ∈ B}:
     ## tum2 = List( Hom3, L -> @Concatenation( TransposedMat( L ) ) );
     tum2 = List( (1):(o), c ->
                   @Concatenation(
@@ -774,7 +774,7 @@ end );
                                       Hom3[c][a][b] ) ) ) );
     
     ## The embeddings into the double coproducts
-    ## [ [ Hom(a, b) × Hom(b, c) ↪ ⊔_[a' ∈ B] ⊔_[b' ∈ B] Hom(a', b') × Hom(b', c) ]_[a ∈ B, b ∈ B] ]_[c ∈ B]:
+    ## [ [ Hom(a, b) × Hom(b, c) ↪ ⊔_{a' ∈ B} ⊔_{b' ∈ B} Hom(a', b') × Hom(b', c) ]_{a ∈ B, b ∈ B} ]_{c ∈ B}:
     emb2 = List( (1):(o), c ->
                   @Concatenation(
                           List( (1):(o), a ->
@@ -782,11 +782,11 @@ end );
                                       InjectionOfCofactorOfCoproduct( sFinSets,
                                               tum2[c], o * ( b - 1 ) + a ) ) ) ) );
     
-    ## [ [ Hom(a, b) × Hom(b, c) ]_[b, a ∈ B] ]_[c ∈ B]:
+    ## [ [ Hom(a, b) × Hom(b, c) ]_{b, a ∈ B} ]_{c ∈ B}:
     sum2 = List( Hom3, L -> @Concatenation( L ) );
     
     ## The isomorphisms
-    ## [ ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c) → ⊔_[b ∈ B] ⊔_[a ∈ B] Hom(a, b) × Hom(b, c) ]_[c ∈ B]:
+    ## [ ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c) → ⊔_{b ∈ B} ⊔_{a ∈ B} Hom(a, b) × Hom(b, c) ]_{c ∈ B}:
     iso2 = List( (1):(o), c ->
                   UniversalMorphismFromCoproduct( sFinSets,
                           sum2[c],
@@ -794,36 +794,36 @@ end );
                                   tum2[c] ),
                           emb2[c] ) );
     
-    ## The constant functor of 0-cells B → sFinSets, c ↦ B_0, ψ ↦ id_[B_0]
+    ## The constant functor of 0-cells B → sFinSets, c ↦ B_0, ψ ↦ id_{B_0}
     B0 = ObjectConstructor( sFinSets, BigInt( o ) );
     
     N0 = PairGAP( ListWithIdenticalEntries( o, B0 ),
                 ListWithIdenticalEntries( m, IdentityMorphism( sFinSets, B0 ) ) );
     
     ## The Yoneda functor B → sFinSets, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = PairGAP(
                List( (1):(o), c ->
-                     ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c):
+                     ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c):
                      Coproduct( sFinSets, Hom2[c] ) ),
                List( mors, psi ->
-                     ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+                     ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
                      CoproductFunctorial( sFinSets,
                              List( objs, a ->
                                    HomomorphismStructureOnMorphisms( B,
                                            IdentityMorphism( B, a ), psi ) ) ) ) );
     
     ## The 2-Yoneda functor B → sFinSets, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ), where
-    ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c),
-    ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+    ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c),
+    ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
     N2 = PairGAP(
                List( (1):(o), c ->
-                     ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c):
+                     ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c):
                      Coproduct( sFinSets,
                              @Concatenation( Hom3[c] ) ) ),
                List( mors, psi ->
-                     ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+                     ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
                      CoproductFunctorial( sFinSets,
                              @Concatenation(
                                      List( objs, a ->
@@ -837,7 +837,7 @@ end );
     
     D = DistinguishedObjectOfHomomorphismStructure( B );
     
-    ## mu_[a,b,c]: Hom(a, b) × Hom(b, c) ↠ Hom(a, c):
+    ## mu_{a,b,c}: Hom(a, b) × Hom(b, c) ↠ Hom(a, c):
     precompose =
       function ( a, b, c )
         return MorphismConstructor( sFinSets,
@@ -875,14 +875,14 @@ end );
     ## The Yoneda projection is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
     ## B → sFinSets, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ)
     pt = List( (1):(o), c ->
-                ## ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c) ↠ ⊔_[b ∈ B] Hom(b, c):
+                ## ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c) ↠ ⊔_{b ∈ B} Hom(b, c):
                 PreCompose( sFinSets,
-                        ## ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c) → ⊔_[b ∈ B] ⊔_[a ∈ B] Hom(a, b) × Hom(b, c):
+                        ## ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c) → ⊔_{b ∈ B} ⊔_{a ∈ B} Hom(a, b) × Hom(b, c):
                         iso2[c],
-                        ## ⊔_[b ∈ B] ⊔_[a ∈ B] Hom(a, b) × Hom(b, c) ↠ ⊔_[b ∈ B] Hom(b, c):
+                        ## ⊔_{b ∈ B} ⊔_{a ∈ B} Hom(a, b) × Hom(b, c) ↠ ⊔_{b ∈ B} Hom(b, c):
                         CoproductFunctorial( sFinSets,
                                 List( (1):(o), b ->
-                                      ## ⊔_[a ∈ B] Hom(a, b) × Hom(b, c) ↠ Hom(b, c):
+                                      ## ⊔_{a ∈ B} Hom(a, b) × Hom(b, c) ↠ Hom(b, c):
                                       UniversalMorphismFromCoproduct( sFinSets,
                                               List( (1):(o), a -> Hom3[c][a][b] ),
                                               Hom2[c][b],
@@ -894,10 +894,10 @@ end );
     ## The Yoneda composition is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
     ## Hom(-, -) × Hom(-, c) ↠ Hom(-, c):
     mu = List( (1):(o), c ->
-                ## ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c) ↠ ⊔_[a ∈ B] Hom(a, c):
+                ## ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c) ↠ ⊔_{a ∈ B} Hom(a, c):
                 CoproductFunctorial( sFinSets,
                         List( (1):(o), a ->
-                              ## ⊔_[b ∈ B] Hom(a, b) × Hom(b, c) ↠ Hom(a, c):
+                              ## ⊔_{b ∈ B} Hom(a, b) × Hom(b, c) ↠ Hom(a, c):
                               UniversalMorphismFromCoproduct( sFinSets,
                                       List( (1):(o), b -> Hom3[c][a][b] ),
                                       Hom2[c][a],
@@ -908,10 +908,10 @@ end );
     ## The source fibration is a natrual morphism from the Yoneda functor to the constant functor of 0-cells
     ## Hom(-, c) → B_0:
     s = List( (1):(o), c ->
-               ## ⊔_[a ∈ B] Hom(a, c) → B_0, ϕ ↦ Source(ϕ)
+               ## ⊔_{a ∈ B} Hom(a, c) → B_0, ϕ ↦ Source(ϕ)
                CoproductFunctorial( sFinSets,
                        List( (1):(o), a ->
-                             ## Hom(a, c) → [a], ϕ ↦ a
+                             ## Hom(a, c) → {a}, ϕ ↦ a
                              UniversalMorphismIntoTerminalObject( sFinSets,
                                      Hom2[c][a] ) ) ) );
     
@@ -938,13 +938,13 @@ end );
     @Assert( 0, IsSkeletalCategoryOfFiniteSets( sFinSets ) );
     
     ## The Yoneda functor B → sFinSets, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = CapFunctor( B, Yepis[2][1], Yepis[2][2], sFinSets );
     
     ## The 2-Yoneda functor B → sFinSets, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ), where
-    ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c),
-    ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+    ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c),
+    ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
     N2 = CapFunctor( B, Yepis[3][1], Yepis[3][2], sFinSets );
     
     ## The Yoneda projection is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
@@ -980,13 +980,13 @@ end );
     @Assert( 0, IsSkeletalCategoryOfFiniteSets( sFinSets ) );
     
     ## The Yoneda functor B → sFinSets, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = CapFunctor( B, Yepis[2][1], Yepis[2][2], sFinSets );
     
     ## The 2-Yoneda functor B → sFinSets, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ), where
-    ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c),
-    ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+    ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c),
+    ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
     N2 = CapFunctor( B, Yepis[3][1], Yepis[3][2], sFinSets );
     
     ## The Yoneda composition is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
@@ -1021,12 +1021,12 @@ end );
     ## sFinSets must be the category skeletal finite sets
     @Assert( 0, IsSkeletalCategoryOfFiniteSets( sFinSets ) );
     
-    ## The constant functor of 0-cells B → sFinSets, c ↦ B_0, ψ ↦ id_[B_0]
+    ## The constant functor of 0-cells B → sFinSets, c ↦ B_0, ψ ↦ id_{B_0}
     N0 = CapFunctor( B, Yepis[1][1], Yepis[1][2], sFinSets );
     
     ## The Yoneda functor B → sFinSets, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = CapFunctor( B, Yepis[2][1], Yepis[2][2], sFinSets );
     
     ## The source fibration is a natrual morphism from the Yoneda functor to the constant functor of 0-cells
@@ -1079,10 +1079,10 @@ end );
         ## Hom(-, -) × Hom(-, c) ↠ Hom(-, c)
         mu_c = Ymu[c];
         
-        ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c)
+        ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c)
         hom_c = Target( mu_c );
         
-        ## Hom(Hom(-, c), Ω) = Hom(⊔_[a ∈ B] Hom(a, c), Ω)
+        ## Hom(Hom(-, c), Ω) = Hom(⊔_{a ∈ B} Hom(a, c), Ω)
         power = HomomorphismStructureOnObjects( sFinSets, hom_c, Omega );
         
         ## define the action as an endomorphism on Hom(Hom(-, c), Ω)
@@ -1092,7 +1092,7 @@ end );
                   List( power, i ->
                         ## interpreted as an "element" D → Hom(Hom(-, c), Ω)
                         AsList( InterpretMorphismAsMorphismFromDistinguishedObjectToHomomorphismStructure( sFinSets,
-                                ## interpreted as a classifying morphism χ_[s']: Hom(-, c) → Ω
+                                ## interpreted as a classifying morphism χ_{s'}: Hom(-, c) → Ω
                                 ClassifyingMorphismOfSubobject( sFinSets,
                                         ## s' ↪ Hom(-, c)
                                         ImageEmbedding( sFinSets,
@@ -1219,7 +1219,7 @@ end );
     Sieves_maximal = Sieves[4];
     Sieves_functor = SieveFunctor( B );
     
-    ## T → Sieves, c ↦ ( T(c) == [*] → Sieves(c), * ↦ maximal_sieve(c) = Hom(-, c) )
+    ## T → Sieves, c ↦ ( T(c) == {*} → Sieves(c), * ↦ maximal_sieve(c) = Hom(-, c) )
     return NaturalTransformation(
                    Constant_functor,
                    Sieves_maximal,
@@ -1297,7 +1297,7 @@ end );
                       [ "Triple( ", StringGAP( defining_triple_of_underlying_quiver[1] ), ", ", StringGAP( defining_triple_of_underlying_quiver[2] ), ", " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( defining_triple_of_underlying_quiver[3], pair ->
                               @Concatenation( "PairGAP( ", StringGAP( pair[1] ), ", ", StringGAP( pair[2] ), " )" ) ), ", " ) ],
-                      [ " ], ( ) -> CapJitDataTypeOfListOf( IsInt ) ) )" ] ) );
+                      [ " ], { } -> CapJitDataTypeOfListOf( IsInt ) ) )" ] ) );
     
     @Assert( 0, EvalString( string ) == defining_triple_of_underlying_quiver );
     
@@ -1320,7 +1320,7 @@ end );
   function( indices_of_generating_morphisms )
     local string;
     
-    string = @Concatenation( "CapJitTypedExpression( ", StringGAP( indices_of_generating_morphisms ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" );
+    string = @Concatenation( "CapJitTypedExpression( ", StringGAP( indices_of_generating_morphisms ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" );
     
     @Assert( 0, EvalString( string ) == indices_of_generating_morphisms );
     
@@ -1346,10 +1346,10 @@ end );
     string = @Concatenation( [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( decomposition_of_all_morphisms, s ->
                       @Concatenation( "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( s, t ->
                               @Concatenation( "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( t, mor_st ->
-                                   @Concatenation( "CapJitTypedExpression( ", StringGAP( mor_st ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                                      " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
-                              " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) )" ) ), ", " ),
-                      " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) ) )" ] );
+                                   @Concatenation( "CapJitTypedExpression( ", StringGAP( mor_st ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                                      " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
+                              " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) )" ) ), ", " ),
+                      " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) ) )" ] );
     
     @Assert( 0, EvalString( string ) == decomposition_of_all_morphisms );
     
@@ -1375,28 +1375,28 @@ end );
     string = @Concatenation( @Concatenation(
                       [ "PairGAP( PairGAP( ", StringGAP( data_tables[1][1] ), ", ", StringGAP( data_tables[1][2] ), " ), ", ],
                       [ "@NTupleGAP( 8, " ],
-                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][1] ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) ), " ],
-                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][2] ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) ), " ],
-                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][3] ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) ), " ],
+                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][1] ), ", { } -> CapJitDataTypeOfListOf( IsInt ) ), " ],
+                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][2] ), ", { } -> CapJitDataTypeOfListOf( IsInt ) ), " ],
+                      [ "CapJitTypedExpression( ", StringGAP( data_tables[2][3] ), ", { } -> CapJitDataTypeOfListOf( IsInt ) ), " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( data_tables[2][4], pre ->
-                              @Concatenation( "CapJitTypedExpression( ", StringGAP( pre ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                        " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
+                              @Concatenation( "CapJitTypedExpression( ", StringGAP( pre ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                        " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( data_tables[2][5], s ->
-                              @Concatenation( "CapJitTypedExpression( ", StringGAP( s ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                        " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
+                              @Concatenation( "CapJitTypedExpression( ", StringGAP( s ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                        " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( data_tables[2][6], pre ->
                               @Concatenation( "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( pre, post ->
-                                      @Concatenation( "CapJitTypedExpression( ", StringGAP( post ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                                      " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
-                        " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) ), " ],
+                                      @Concatenation( "CapJitTypedExpression( ", StringGAP( post ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                                      " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
+                        " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) ), " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( data_tables[2][7], mor ->
-                              @Concatenation( "CapJitTypedExpression( ", StringGAP( mor ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                        " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
+                              @Concatenation( "CapJitTypedExpression( ", StringGAP( mor ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                        " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ), " ],
                       [ "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( data_tables[2][8], s ->
                               @Concatenation( "CapJitTypedExpression( [ ", JoinStringsWithSeparator( List( s, t ->
-                                      @Concatenation( "CapJitTypedExpression( ", StringGAP( t ), ", ( ) -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
-                                      " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
-                        " ], ( ) -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) )" ],
+                                      @Concatenation( "CapJitTypedExpression( ", StringGAP( t ), ", { } -> CapJitDataTypeOfListOf( IsInt ) )" ) ), ", " ),
+                                      " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) )" ) ), ", " ),
+                        " ], { } -> CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( CapJitDataTypeOfListOf( IsInt ) ) ) )" ],
                       [ " ) )" ] ) );
     
     @Assert( 0, EvalString( string ) == data_tables );

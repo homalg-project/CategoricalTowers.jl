@@ -32,7 +32,7 @@ julia> IsWellDefined( iota1 )
 true
 
 julia> Display( iota1 )
-[ 0,..., 6 ] ⱶ[ 0 .. 6 ]→ [ 0,..., 13 ]
+{ 0,..., 6 } ⱶ[ 0 .. 6 ]→ { 0,..., 13 }
 
 julia> iota2 = InjectionOfCofactorOfCoproduct( [ m, n, p ], 2 )
 |3| → |14|
@@ -41,7 +41,7 @@ julia> IsWellDefined( iota2 )
 true
 
 julia> Display( iota2 )
-[ 0, 1, 2 ] ⱶ[ 7 .. 9 ]→ [ 0,..., 13 ]
+{ 0, 1, 2 } ⱶ[ 7 .. 9 ]→ { 0,..., 13 }
 
 julia> iota3 = InjectionOfCofactorOfCoproduct( [ m, n, p ], 3 )
 |4| → |14|
@@ -50,7 +50,7 @@ julia> IsWellDefined( iota3 )
 true
 
 julia> Display( iota3 )
-[ 0,..., 3 ] ⱶ[ 10 .. 13 ]→ [ 0,..., 13 ]
+{ 0,..., 3 } ⱶ[ 10 .. 13 ]→ { 0,..., 13 }
 
 julia> psi = UniversalMorphismFromCoproduct(
                        [ m, n, p ], [ iota1, iota2, iota3 ] )

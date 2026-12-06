@@ -45,7 +45,7 @@ julia> iota = UniversalMorphismFromInitialObject( o1 )
 A morphism in the lazy slice category given by: |0| → |3|
 
 julia> Display( iota )
-∅ ⱶ[  ]→ [ 0, 1, 2 ]
+∅ ⱶ[  ]→ { 0, 1, 2 }
 
 A morphism in the lazy slice category given by the above data
 
@@ -56,7 +56,7 @@ julia> tau = UniversalMorphismIntoTerminalObject( o2 )
 A morphism in the lazy slice category given by: |4| → |2|
 
 julia> Display( tau )
-[ 0,..., 3 ] ⱶ[ 1, 0, 1, 0 ]→ [ 0, 1 ]
+{ 0,..., 3 } ⱶ[ 1, 0, 1, 0 ]→ { 0, 1 }
 
 A morphism in the lazy slice category given by the above data
 

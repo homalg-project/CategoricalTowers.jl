@@ -5,13 +5,13 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FpCategories v2026.12-01
-version = "0.1.17"
+# Transpiled from GAP's FpCategories v2026.12-03
+version = "0.1.18"
 
-# Current dependencies of GAP's FpCategories v2026.12-01
+# Current dependencies of GAP's FpCategories v2026.12-03
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
-#   CAP >= 2025.11-03
+#   CAP >= 2026.12-05
 #   CartesianCategories >= 2026.09-01
 #   ToolsForCategoricalTowers >= 2026.09-01
 #   QuotientCategories >= 2025.08-03
@@ -32,11 +32,11 @@ Toposes = "36a15fe6-6211-457f-8fdb-aa2e0d2f3052"
 
 [compat]
 julia = "1.11, 1.12"
-CAP = "~0.8.21"
+CAP = "~0.8.26"
 CartesianCategories = "~0.3.12, 0.4"
 ToolsForCategoricalTowers = "~0.1.12"
 QuotientCategories = "~0.2.7"
-FinSetsForCAP = "~0.3.2"
+FinSetsForCAP = "0.4"
 Toposes = "~0.1.24"
 
 [extras]

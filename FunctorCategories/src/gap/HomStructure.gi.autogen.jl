@@ -125,7 +125,7 @@ end );
     
     #          F(t(m)) --F(m)-> F(s(m))
     #             |                |
-    #  eta_[t(m)] |                | eta_[s(m)]
+    #  eta_{t(m)} |                | eta_{s(m)}
     #             v                v
     #          G(t(m)) --G(m)-> G(s(m))
     

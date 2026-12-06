@@ -137,7 +137,7 @@ end );
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph DigraphOfEvaluation[\n" );
+    Append( str, "digraph DigraphOfEvaluation{\n" );
     Append( str, "node [shape=rect]\n" );
     
     for i in DigraphVertices( D )
@@ -163,7 +163,7 @@ end );
         end;
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     

@@ -42,7 +42,7 @@ julia> Perform( data_tables[4], Display )
 [ [  ], [  ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 
 julia> A = AlgebroidFromDataTables( data_tables )
-Q-algebroid( [0,1,2,3][a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
 
 julia> Perform( SetOfObjects( A ), Display )
@@ -127,7 +127,7 @@ julia> PreCompose( A["a"], A["b"] ) == A["ab"]
 true
 
 julia> add_A = AdditiveClosure( A )
-AdditiveClosure( Q-algebroid( [0,1,2,3][a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] )
+AdditiveClosure( Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] )
 defined by 4 objects and 5 generating morphisms )
 
 julia> o1 =  RandomObject( add_A, [ [ 5 ], [ 1 ] ] );
@@ -146,21 +146,21 @@ julia> IsZeroForMorphisms( PreCompose( WeakKernelEmbedding( f ), f ) )
 true
 
 julia> freyd_B = FreydCategory( add_A )
-Freyd( AdditiveClosure( Q-algebroid( [0,1,2,3][a:0→1,b:1→3,c:0→2,d:2→3,
+Freyd( AdditiveClosure( Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,
 e:3→3] ) defined by 4 objects and 5 generating morphisms ) )
 
 julia> IsAbelianCategory( freyd_B )
 true
 
 julia> A_op = OppositeOfObjectFiniteCategory( A )
-Q-algebroid( [0,1,2,3][a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
+Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
 4 objects and 5 generating morphisms
 
 julia> A_op["ba"]
 <1*b⋅a:(3) → (0)>
 
 julia> T = DirectSum( List( SetOfObjects( A ), o -> o / add_A ) )
-<An object in AdditiveClosure( Q-algebroid( [0,1,2,3][a:0→1,b:1→3,c:0→2,
+<An object in AdditiveClosure( Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,
 d:2→3,e:3→3] ) defined by 4 objects and 5 generating morphisms ) defined
 by 4 underlying objects>
 
@@ -174,7 +174,7 @@ julia> HomStructure( PreCompose( [ u, v, w ] ) ) == PreCompose( HomStructure( v 
 true
 
 julia> AA = TensorProductOfAlgebroids( A, A )
-Q-algebroid( [0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3][0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
+Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined
 by 16 objects and 40 generating morphisms
 

@@ -458,7 +458,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfBouquets && IsMonomorph
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph quiver[\n" );
+    Append( str, "digraph quiver{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -485,7 +485,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfBouquets && IsMonomorph
                         "\"]\n" ) );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -509,7 +509,7 @@ end );
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph subbouquet[\n" );
+    Append( str, "digraph subbouquet{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -547,7 +547,7 @@ end );
         Append( str, "]\n" );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -576,8 +576,8 @@ end );
     
     loops = datum[3];
     
-    return @Concatenation( "( ", PrintString( FinSet( datum[1] ) ), ", [",
-           JoinStringsWithSeparator( List( (1):(datum[2]), i -> @Concatenation( " ", StringGAP( -1 + i ), " ↦ ", StringGAP( loops[i] ) ) ), "," ), " ] )\n" );
+    return @Concatenation( "( ", PrintString( FinSet( datum[1] ) ), ", {",
+           JoinStringsWithSeparator( List( (1):(datum[2]), i -> @Concatenation( " ", StringGAP( -1 + i ), " ↦ ", StringGAP( loops[i] ) ) ), "," ), " } )\n" );
     
 end );
 

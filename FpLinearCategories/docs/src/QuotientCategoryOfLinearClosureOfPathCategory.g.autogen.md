@@ -45,7 +45,7 @@ julia> HomStructure( quo_kC["0"], quo_kC["5"] )
 <A row module over Q of rank 50>
 
 julia> A = AlgebroidFromDataTables( quo_kC )
-Q-algebroid( [0,1,2,3,4,5][x:0→0,s:0→1,a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,
+Q-algebroid( {0,1,2,3,4,5}[x:0→0,s:0→1,a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,
 t:4→5,y:5→5] ) defined by 6 objects and 9 generating morphisms
 
 julia> HomStructure( A["0"], A["5"] )
@@ -80,7 +80,7 @@ c:1→3, e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ) ) / [ 1*x^10 + (-1)*x^5,
 1*a⋅b⋅t + (-1)*e⋅t, 1*y^10 + (-1)*y^5, ... ]
 
 julia> B = AlgebroidFromDataTables( quo_k_quo_C )
-Q-algebroid( [0,1,2,3,4,5][x:0→0,s:0→1,a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,
+Q-algebroid( {0,1,2,3,4,5}[x:0→0,s:0→1,a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,
 t:4→5,y:5→5] ) defined by 6 objects and 9 generating morphisms
 
 julia> HomStructure( B["0"], B["5"] )

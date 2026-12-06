@@ -6,7 +6,7 @@ authors = [
 ]
 
 # Transpiled from GAP's FiniteCocompletions v2026.12-01
-version = "0.1.0"
+version = "0.1.1"
 
 # Current dependencies of GAP's FiniteCocompletions v2026.12-01
 # NeededOtherPackages:
@@ -53,7 +53,7 @@ MonoidalCategories = "~0.3.0"
 CartesianCategories = "~0.4.0"
 ToolsForCategoricalTowers = "~0.1.12"
 Toposes = "~0.1.24"
-FinSetsForCAP = "~0.3.11"
+FinSetsForCAP = "0.4"
 QuotientCategories = "~0.2.6"
 LocalesForCAP = "~0.1.0"
 FpCategories = "~0.1.15"

@@ -412,7 +412,7 @@ InstallMethodWithCache( PreSheaves,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     
@@ -493,7 +493,7 @@ InstallMethodWithCache( PreSheaves,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     
@@ -598,7 +598,7 @@ InstallMethodWithCache( PreSheaves,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     

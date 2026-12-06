@@ -34,7 +34,7 @@ julia> iota = EmbeddingOfEqualizer( D )
 |2| → |5|
 
 julia> Display( iota )
-[ 0, 1 ] ⱶ[ 0, 4 ]→ [ 0,..., 4 ]
+{ 0, 1 } ⱶ[ 0, 4 ]→ { 0,..., 4 }
 
 julia> phi = MorphismConstructor( ObjectConstructor( sFinSets, 2 ), [ 4, 0 ], S );
 
@@ -48,7 +48,7 @@ julia> IsWellDefined( psi )
 true
 
 julia> Display( psi )
-[ 0, 1 ] ⱶ[ 1, 0 ]→ [ 0, 1 ]
+{ 0, 1 } ⱶ[ 1, 0 ]→ { 0, 1 }
 
 julia> PreCompose( psi, iota ) == phi
 true
@@ -62,6 +62,6 @@ julia> psi = EmbeddingOfEqualizer( D )
 |3| → |5|
 
 julia> Display( psi )
-[ 0, 1, 2 ] ⱶ[ 0, 3, 4 ]→ [ 0,..., 4 ]
+{ 0, 1, 2 } ⱶ[ 0, 3, 4 ]→ { 0,..., 4 }
 
 ```

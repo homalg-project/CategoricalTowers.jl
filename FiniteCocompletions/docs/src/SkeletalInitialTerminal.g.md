@@ -53,7 +53,7 @@ julia> AsList( t )
 0:0
 
 julia> Display( t )
-[ 0 ]
+{ 0 }
 
 julia> IsInitial( t )
 false
@@ -71,7 +71,7 @@ julia> pi_t = UniversalMorphismIntoTerminalObjectWithGivenTerminalObject( m, t )
 |8| → |1|
 
 julia> Display( pi_t )
-[ 0,..., 7 ] ⱶ[ 0, 0, 0, 0, 0, 0, 0, 0 ]→ [ 0 ]
+{ 0,..., 7 } ⱶ[ 0, 0, 0, 0, 0, 0, 0, 0 ]→ { 0 }
 
 julia> pi == pi_t
 true

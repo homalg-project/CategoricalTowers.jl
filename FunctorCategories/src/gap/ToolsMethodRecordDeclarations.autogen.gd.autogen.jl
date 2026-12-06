@@ -16,7 +16,7 @@
 #! to the category for the basic operation `IsReflexive`.
 #! Optionally, a weight (default: 100) can be specified which should roughly correspond
 #! to the computational complexity of the function (lower weight == less complex == faster execution).
-#! $F: ( arg2 ) \mapsto \mathtt[IsReflexive](arg2)$.
+#! $F: ( arg2 ) \mapsto \mathtt{IsReflexive}(arg2)$.
 #! @Returns nothing
 #! @Arguments C, F
 @DeclareOperation( "AddIsReflexive",

@@ -441,7 +441,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfDecoratedQuivers && IsM
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph decorated_quiver[\n" );
+    Append( str, "digraph decorated_quiver{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -472,7 +472,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfDecoratedQuivers && IsM
                         "\"]\n" ) );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -505,7 +505,7 @@ end );
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph sub_decorated_quiver[\n" );
+    Append( str, "digraph sub_decorated_quiver{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -547,7 +547,7 @@ end );
         Append( str, "]\n" );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -582,12 +582,12 @@ end );
     
     decoration_of_arrows = DecorationOfArrows( decorated_fin_quivers );
     
-    return @Concatenation( "( [",
+    return @Concatenation( "( {",
          JoinStringsWithSeparator( List( (1):(datum[1][1]), i ->
            @Concatenation( " ", StringGAP( -1 + i ), " = \"", decoration_of_vertices[1 + datum[2][1][i]], "\"" ) ), ", " ),
-         " ], [",
+         " }, {",
          JoinStringsWithSeparator( List( (1):(datum[1][2]), i ->
-           @Concatenation( " ", StringGAP( -1 + i ), " = [ ", StringGAP( arrows[i][1] ), ", ", StringGAP( arrows[i][2] ), ", \"", decoration_of_arrows[1 + datum[2][2][i]], "\" ]" ) ), ", " ), " ] )\n" );
+           @Concatenation( " ", StringGAP( -1 + i ), " = [ ", StringGAP( arrows[i][1] ), ", ", StringGAP( arrows[i][2] ), ", \"", decoration_of_arrows[1 + datum[2][2][i]], "\" ]" ) ), ", " ), " } )\n" );
     
 end );
 

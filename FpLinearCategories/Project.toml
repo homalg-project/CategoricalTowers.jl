@@ -6,7 +6,7 @@ authors = [
 ]
 
 # Transpiled from GAP's FpLinearCategories v2026.12-01
-version = "0.2.7"
+version = "0.2.8"
 
 # Current dependencies of GAP's FpLinearCategories v2026.12-01
 # NeededOtherPackages:
@@ -45,7 +45,7 @@ MonoidalCategories = "~0.2.12, 0.3"
 CartesianCategories = "~0.3.12, 0.4"
 ToolsForCategoricalTowers = "~0.1.12"
 Toposes = "~0.1.14"
-FinSetsForCAP = "0.2, 0.3"
+FinSetsForCAP = "0.4"
 QuotientCategories = "~0.2.6"
 FpCategories = "~0.1.15"
 LinearClosuresForCAP = "0.2"

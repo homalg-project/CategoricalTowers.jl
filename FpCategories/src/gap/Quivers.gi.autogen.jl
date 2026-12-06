@@ -90,7 +90,7 @@ end );
     
     Add( datum[2], nr_objs );
     Add( datum[2], List( (1):(nr_objs), j -> @Concatenation( "v", StringGAP( j ) ) ) );
-    Add( datum[2], List( (1):(nr_objs), j -> @Concatenation( "v_[", StringGAP( j ), "]" ) ) );
+    Add( datum[2], List( (1):(nr_objs), j -> @Concatenation( "v_{", StringGAP( j ), "}" ) ) );
     
     Add( datum[3], nr_gmors );
     mors = [ ];
@@ -132,10 +132,10 @@ end );
       
       if (s != t)
         Add( labels, @Concatenation( "m", StringGAP( s ), "_", StringGAP( t ), "_", StringGAP( p ) ) );
-        Add( latex, @Concatenation( "m_[", StringGAP( s ), ",", StringGAP( t ), ",", StringGAP( p ), "]" ) );
+        Add( latex, @Concatenation( "m_{", StringGAP( s ), ",", StringGAP( t ), ",", StringGAP( p ), "}" ) );
       else
         Add( labels, @Concatenation( "l", StringGAP( s ), "_", StringGAP( p ) ) );
-        Add( latex, @Concatenation( "l_[", StringGAP( s ), ",", StringGAP( p ), "]" ) );
+        Add( latex, @Concatenation( "l_{", StringGAP( s ), ",", StringGAP( p ), "}" ) );
       end;
       
     end;
@@ -579,9 +579,9 @@ INSTALL_DOT_METHOD( IsFinQuiver );
     else
       
       return @Concatenation(
-                "[", LaTeXOutput( Source( mor ) ), "]-\\left(",
-                "[", str, "]\\right)\\rightarrow",
-                "[", LaTeXOutput( Target( mor ) ), "]" );
+                "{", LaTeXOutput( Source( mor ) ), "}-\\left(",
+                "{", str, "}\\right)\\rightarrow",
+                "{", LaTeXOutput( Target( mor ) ), "}" );
       
     end;
     

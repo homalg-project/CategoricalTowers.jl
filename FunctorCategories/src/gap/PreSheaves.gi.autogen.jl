@@ -619,7 +619,7 @@ end );
         return ForAll( objects, o -> IsWellDefinedForMorphisms( D, eta( o ) ) ) &&
           #          F(t(m)) --F(m)-> F(s(m))
           #             |                |
-          #  eta_[t(m)] |                | eta_[s(m)]
+          #  eta_{t(m)} |                | eta_{s(m)}
           #             v                v
           #          G(t(m)) --G(m)-> G(s(m))
           ForAll( generating_morphisms,
@@ -1019,7 +1019,7 @@ end );
         
         Sieves = TruthMorphismOfTrueToSieveFunctorAndEmbedding( Source( PSh ) );
         
-        ## T → Sieves, c ↦ ( T(c) == [*] → Sieves(c), * ↦ maximal_sieve(c) = Hom(-, c) )
+        ## T → Sieves, c ↦ ( T(c) == {*} → Sieves(c), * ↦ maximal_sieve(c) = Hom(-, c) )
         return CreatePreSheafMorphismByValues( PSh,
                        CreatePreSheafByValues( PSh, Sieves[2][1], Sieves[2][2] ), ## constant presheaf
                        Sieves[4], ## maximal sieve
@@ -1594,7 +1594,7 @@ InstallMethodWithCache( PreSheavesOfFpEnrichedCategory,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     
@@ -1642,7 +1642,7 @@ InstallMethodWithCache( PreSheavesOfFpEnrichedCategory,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     
@@ -1718,7 +1718,7 @@ InstallMethodWithCache( PreSheavesOfFpEnrichedCategory,
                     
                     #          S(t(m)) --S(m)-> S(s(m))
                     #             |                |
-                    #  eta_[t(m)] |                | eta_[s(m)]
+                    #  eta_{t(m)} |                | eta_{s(m)}
                     #             v                v
                     #          R(t(m)) --R(m)-> R(s(m))
                     
@@ -3737,11 +3737,11 @@ end );
           s_m = map_of_sources_C[1 + m];
           t_m = map_of_targets_C[1 + m];
             
-          ## s( m ) ⊗ φ_[t( m )]: s( m ) ⊗ F( t( m ) ) → s( m ) ⊗ G( t( m ) )
+          ## s( m ) ⊗ φ_{t( m )}: s( m ) ⊗ F( t( m ) ) → s( m ) ⊗ G( t( m ) )
           return TensorizeObjectWithMorphismInRangeCategoryOfHomomorphismStructure( H, UC,
                          F_A_list_of_objects_in_UC[1 + m],   ## s( m ) ⊗ F( t( m ) )
                          objs[1 + s_m],                      ## s( m )
-                         phi_vals[1 + t_m],                  ## φ_[t( m )]
+                         phi_vals[1 + t_m],                  ## φ_{t( m )}
                          G_A_list_of_objects_in_UC[1 + m] ); ## s( m ) ⊗ G( t( m ) )
           
       end );
@@ -5154,8 +5154,8 @@ end );
     s = YonedaFibration( B );
     
     ## The Yoneda functor B → sFinSets, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     Y = Source( s );
     
     ## Truth values of Ω
@@ -5176,7 +5176,7 @@ end );
       function ( c, x )
         local hom_c, s_c, pr, emb_c, sieve;
         
-        ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c)
+        ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c)
         hom_c = Y( c );
         
         ## Hom(-, c) → B_0
@@ -5596,7 +5596,7 @@ end );
     mors = SetOfGeneratingMorphisms( Source( F ) );
     v_mors = ValuesOfPreSheaf( F )[2];
     
-    s = "\\begin[array][ccc]\n ";
+    s = "\\begin{array}{ccc}\n ";
     
     for i in (1):(Length( objs ))
       
@@ -5623,7 +5623,7 @@ end );
             );
     end;
     
-    s = @Concatenation( s, "\\end[array]" );
+    s = @Concatenation( s, "\\end{array}" );
     
     return s;
     
@@ -5644,7 +5644,7 @@ end );
     
     v_objs = ValuesOnAllObjects( eta );
     
-    datum = "\\begin[array][ccc]\n";
+    datum = "\\begin{array}{ccc}\n";
     
     for i in (1):(Length( objs ))
       
@@ -5657,7 +5657,7 @@ end );
     
     end;
     
-    datum = @Concatenation( datum, "\\end[array]" );
+    datum = @Concatenation( datum, "\\end{array}" );
     
     if (OnlyDatum == true)
       
@@ -5667,9 +5667,9 @@ end );
       
       return @Concatenation(
                 LaTeXOutput( Source( eta ) ),
-                "\\xrightarrow[",
+                "\\xrightarrow{",
                 datum,
-                "]",
+                "}",
                 LaTeXOutput( Target( eta ) )
               );
     
