@@ -505,7 +505,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfReflexiveQuivers && IsM
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph quiver[\n" );
+    Append( str, "digraph quiver{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -542,7 +542,7 @@ MakeShowable( [ "image/svg+xml" ], IsMorphismInCategoryOfReflexiveQuivers && IsM
                         "]\n" ) );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -566,7 +566,7 @@ end );
     # Copied from DotVertexLabeledDigraph() at Digraphs/gap/display.gi
     str = "//dot\n";
     
-    Append( str, "digraph subreflexivequiver[\n" );
+    Append( str, "digraph subreflexivequiver{\n" );
     Append( str, "rankdir=\"LR\"\n" );
     Append( str, "minlen=0\n" );
     Append( str, "node [shape=circle width=0 height=0 fontsize=12 margin=0.01 fontname=\"DejaVu Serif,serif\"]\n" );
@@ -613,7 +613,7 @@ end );
         Append( str, "]\n" );
     end;
     
-    Append( str, "]\n" );
+    Append( str, "}\n" );
     
     return str;
     
@@ -654,8 +654,8 @@ end );
         return @Concatenation( " ", StringGAP( -1 + i ), " = ", StringGAP( arrows[i] ) );
     end;
     
-    return @Concatenation( "( ", PrintString( FinSet( datum[1] ) ), ", [",
-           JoinStringsWithSeparator( List( (1):(datum[2]), f ), ", " ), " ] )\n" );
+    return @Concatenation( "( ", PrintString( FinSet( datum[1] ) ), ", {",
+           JoinStringsWithSeparator( List( (1):(datum[2]), f ), ", " ), " } )\n" );
     
 end );
 

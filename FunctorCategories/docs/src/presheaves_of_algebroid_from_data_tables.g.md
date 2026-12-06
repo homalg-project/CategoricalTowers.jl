@@ -24,7 +24,7 @@ julia> IsAdmissibleAlgebroid( quo_kF )
 true
 
 julia> A = AlgebroidFromDataTables( quo_kF )
-Q-algebroid( [1,2,3,4][x:1→1,a:1→2,b:2→4,c:1→3,d:3→4,y:4→4] ) defined by 4 objects
+Q-algebroid( {1,2,3,4}[x:1→1,a:1→2,b:2→4,c:1→3,d:3→4,y:4→4] ) defined by 4 objects
 and 6 generating morphisms
 
 julia> Dimension( A )
@@ -34,7 +34,7 @@ julia> IsAdmissibleAlgebroid( A )
 true
 
 julia> PSh = PreSheaves( A )
-PreSheaves( Q-algebroid( [1,2,3,4][x:1→1,a:1→2,b:2→4,c:1→3,d:3→4,y:4→4] ) defined
+PreSheaves( Q-algebroid( {1,2,3,4}[x:1→1,a:1→2,b:2→4,c:1→3,d:3→4,y:4→4] ) defined
 by 4 objects and 6 generating morphisms, Rows( Q ) )
 
 julia> P = PSh["4"]

@@ -25,7 +25,7 @@ julia> IsAdmissibleAlgebroid( k_quotient_P_O )
 true
 
 julia> A_O = AlgebroidFromDataTables( k_quotient_P_O )
-Q-algebroid( [A,B,C][x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms
+Q-algebroid( {A,B,C}[x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms
 
 julia> HasIsAdmissibleAlgebroid( A_O ) && IsAdmissibleAlgebroid( A_O )
 true
@@ -34,10 +34,10 @@ julia> phi = 2 * A_O.x + 3 * A_O.y
 <2*x + 3*y:(A) → (B)>
 
 julia> PSh = PreSheavesOfFpEnrichedCategory( A_O )
-PreSheaves( Q-algebroid( [A,B,C][x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms, Rows( Q ) )
+PreSheaves( Q-algebroid( {A,B,C}[x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms, Rows( Q ) )
 
 julia> Display( PSh )
-A CAP category with name PreSheaves( Q-algebroid( [A,B,C][x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms, Rows( Q ) ):
+A CAP category with name PreSheaves( Q-algebroid( {A,B,C}[x:A→B,y:A→B,z:B→C,w:B→C] ) defined by 3 objects and 4 generating morphisms, Rows( Q ) ):
 
 57 primitive operations were used to derive 363 operations for this category which algorithmically
 * IsCategoryWithDecidableColifts

@@ -17,7 +17,7 @@ julia> QC = Q[C]
 Q-LinearClosure( PathCategory( FinQuiver( "q(o)[x:o→o]" ) ) / [ x^7 == x^3 ] )
 
 julia> QC = AlgebroidFromDataTables( QC )
-Q-algebroid( [o][x:o→o] ) defined by 1 object and 1 generating morphism
+Q-algebroid( {o}[x:o→o] ) defined by 1 object and 1 generating morphism
 
 julia> x = QC.x
 <1*x:(o) → (o)>
@@ -29,7 +29,7 @@ julia> IsEpimorphism( x )
 false
 
 julia> PSh = PreSheaves( QC )
-PreSheaves( Q-algebroid( [o][x:o→o] ) defined by 1 object and 1 generating morphism, Rows( Q ) )
+PreSheaves( Q-algebroid( {o}[x:o→o] ) defined by 1 object and 1 generating morphism, Rows( Q ) )
 
 julia> H = Target( PSh )
 Rows( Q )
@@ -105,7 +105,7 @@ julia> nf == CoimageObject( cy )
 false
 
 julia> section = SectionFromOptimizedCoYonedaProjectiveObjectIntoCoYonedaProjectiveObject( G )
-<A morphism in AdditiveClosure( Q-algebroid( [o][x:o→o] ) defined by 1 object and 1 generating morphism ) defined by a 2 x 8 matrix of underlying morphisms>
+<A morphism in AdditiveClosure( Q-algebroid( {o}[x:o→o] ) defined by 1 object and 1 generating morphism ) defined by a 2 x 8 matrix of underlying morphisms>
 
 julia> IsWellDefined( section )
 true
@@ -126,7 +126,7 @@ julia> CoimageObject( ip ) == CoimageObject( pi )
 true
 
 julia> retraction = RetractionFromCoYonedaProjectiveObjectOntoOptimizedCoYonedaProjectiveObject( G )
-<A morphism in AdditiveClosure( Q-algebroid( [o][x:o→o] ) defined by 1 object and 1 generating morphism ) defined by a 8 x 2 matrix of underlying morphisms>
+<A morphism in AdditiveClosure( Q-algebroid( {o}[x:o→o] ) defined by 1 object and 1 generating morphism ) defined by a 8 x 2 matrix of underlying morphisms>
 
 julia> IsWellDefined( retraction )
 true

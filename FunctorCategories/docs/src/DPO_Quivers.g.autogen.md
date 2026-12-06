@@ -30,10 +30,10 @@ julia> p[2]
 
 julia> Display( p[2] )
 Image of <(V)>:
-[ 0,..., 3 ] ⱶ[ 0, 2, 3, 4 ]→ [ 0,..., 4 ]
+{ 0,..., 3 } ⱶ[ 0, 2, 3, 4 ]→ { 0,..., 4 }
 
 Image of <(A)>:
-[ 0, 1, 2 ] ⱶ[ 2, 3, 4 ]→ [ 0,..., 4 ]
+{ 0, 1, 2 } ⱶ[ 2, 3, 4 ]→ { 0,..., 4 }
 
 A morphism in FinQuivers
 given by the above data

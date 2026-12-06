@@ -32,7 +32,7 @@ julia> Go = FinSet( 8 )
 |8|
 
 julia> Display( Go )
-[ 0,..., 7 ]
+{ 0,..., 7 }
 
 julia> Gx = [ 5, 0, 3, 1, 1, 4, 3, 2 ];
 

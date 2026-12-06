@@ -12,9 +12,9 @@ julia> decorating_quiver = SubobjectClassifier( FinQuivers )
 <An object in FinQuivers>
 
 julia> Display( decorating_quiver )
-( [ 0, 1 ],
-  [ 0 = [ 0, 0 ], 1 = [ 1, 0 ], 2 = [ 0, 1 ],
-    3 = [ 1, 1 ], 4 = [ 1, 1 ] ] )
+( { 0, 1 },
+  { 0 = [ 0, 0 ], 1 = [ 1, 0 ], 2 = [ 0, 1 ],
+    3 = [ 1, 1 ], 4 = [ 1, 1 ] } )
 
 julia> DecoratedFinQuivers =
           CategoryOfDecoratedQuivers( decorating_quiver,
@@ -26,19 +26,19 @@ julia> B = TerminalObject( DecoratedFinQuivers )
 <An object in CategoryOfDecoratedQuivers( decorating_quiver )>
 
 julia> Display( B )
-( [ 0 = "magenta", 1 = "cyan" ],
-  [ 0 = [ 0, 0, "red" ], 1 = [ 1, 0, "brown" ], 2 = [ 0, 1, "orange" ],
-    3 = [ 1, 1, "blue" ], 4 = [ 1, 1, "green" ] ] )
+( { 0 = "magenta", 1 = "cyan" },
+  { 0 = [ 0, 0, "red" ], 1 = [ 1, 0, "brown" ], 2 = [ 0, 1, "orange" ],
+    3 = [ 1, 1, "blue" ], 4 = [ 1, 1, "green" ] } )
 
 julia> iota = Subobject( B, [ 0 ], [ 3, 4 ] )
 <A morphism in CategoryOfDecoratedQuivers( decorating_quiver )>
 
 julia> Display( iota )
 Image of <(V)>:
-[ 0, 1 ] ⱶ[ 0, 1 ]→ [ 0, 1 ]
+{ 0, 1 } ⱶ[ 0, 1 ]→ { 0, 1 }
 
 Image of <(A)>:
-[ 0, 1 ] ⱶ[ 3, 4 ]→ [ 0,..., 4 ]
+{ 0, 1 } ⱶ[ 3, 4 ]→ { 0,..., 4 }
 
 A morphism in CategoryOfDecoratedQuivers( decorating_quiver )
 given by the above data
@@ -49,9 +49,9 @@ julia> dq1 = CreateDecoratedQuiver( DecoratedFinQuivers,
 <An object in CategoryOfDecoratedQuivers( decorating_quiver )>
 
 julia> Display( dq1 )
-( [ 0 = "magenta", 1 = "cyan", 2 = "cyan", 3 = "cyan" ],
-  [ 0 = [ 0, 0, "red" ], 1 = [ 0, 1, "orange" ], 2 = [ 1, 0, "brown" ],
-    3 = [ 1, 2, "blue" ], 4 = [ 2, 3, "green" ], 5 = [ 3, 2, "blue" ] ] )
+( { 0 = "magenta", 1 = "cyan", 2 = "cyan", 3 = "cyan" },
+  { 0 = [ 0, 0, "red" ], 1 = [ 0, 1, "orange" ], 2 = [ 1, 0, "brown" ],
+    3 = [ 1, 2, "blue" ], 4 = [ 2, 3, "green" ], 5 = [ 3, 2, "blue" ] } )
 
 julia> IsWellDefined( dq1 )
 true
@@ -60,8 +60,8 @@ julia> omega = SubobjectClassifier( DecoratedFinQuivers )
 <An object in CategoryOfDecoratedQuivers( decorating_quiver )>
 
 julia> Display( omega )
-( [ 0 = "magenta", 1 = "magenta", 2 = "cyan", 3 = "cyan" ],
-  [ 0 = [ 0, 0, "red" ], 1 = [ 1, 0, "red" ], 2 = [ 0, 1, "red" ],
+( { 0 = "magenta", 1 = "magenta", 2 = "cyan", 3 = "cyan" },
+  { 0 = [ 0, 0, "red" ], 1 = [ 1, 0, "red" ], 2 = [ 0, 1, "red" ],
     3 = [ 1, 1, "red" ], 4 = [ 1, 1, "red" ], 5 = [ 2, 0, "brown" ],
     6 = [ 3, 0, "brown" ], 7 = [ 2, 1, "brown" ], 8 = [ 3, 1, "brown" ],
     9 = [ 3, 1, "brown" ], 10 = [ 0, 2, "orange" ], 11 = [ 1, 2, "orange" ],
@@ -69,6 +69,6 @@ julia> Display( omega )
     15 = [ 2, 2, "blue" ], 16 = [ 3, 2, "blue" ], 17 = [ 2, 3, "blue" ],
     18 = [ 3, 3, "blue" ], 19 = [ 3, 3, "blue" ], 20 = [ 2, 2, "green" ],
     21 = [ 3, 2, "green" ], 22 = [ 2, 3, "green" ], 23 = [ 3, 3, "green" ],
-    24 = [ 3, 3, "green" ] ] )
+    24 = [ 3, 3, "green" ] } )
 
 ```

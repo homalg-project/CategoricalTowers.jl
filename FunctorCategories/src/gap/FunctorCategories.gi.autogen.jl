@@ -681,7 +681,7 @@ InstallMethodWithCache( FunctorCategory,
         
         B_op = OppositeOfObjectFiniteCategory( B );
     else
-        Error( "the first argument must be in [ IsFpCategoryDefinedByQuiverAlgebra, IsFpAlgebroidDefinedByQuiverAlgebra, IsPathCategory, IsQuotientOfPathCategory, IsCategoryFromNerveData, IsCategoryFromDataTables, (HasIsFiniteCategory and IsFiniteCategory), IsAlgebroidFromDataTables ]\n" );
+        Error( "the first argument must be in { IsFpCategoryDefinedByQuiverAlgebra, IsFpAlgebroidDefinedByQuiverAlgebra, IsPathCategory, IsQuotientOfPathCategory, IsCategoryFromNerveData, IsCategoryFromDataTables, (HasIsFiniteCategory and IsFiniteCategory), IsAlgebroidFromDataTables }\n" );
     end;
     
     PSh = PreSheaves( B_op, D; FinalizeCategory = true, overhead = overhead );
@@ -1038,13 +1038,13 @@ INSTALL_DOT_METHOD( IsFunctorCategory );
     Yepis = YonedaNaturalEpimorphisms( B );
     
     ## The Yoneda functor B → H, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = AsObjectInFunctorCategoryByValues( Hom, Yepis[2][1], Yepis[2][2] );
     
     ## The 2-Yoneda functor B → H, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ), where
-    ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c),
-    ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+    ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c),
+    ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
     N2 = AsObjectInFunctorCategoryByValues( Hom, Yepis[3][1], Yepis[3][2] );
     
     ## The Yoneda projection is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
@@ -1088,13 +1088,13 @@ end );
     Yepis = YonedaNaturalEpimorphisms( B );
     
     ## The Yoneda functor B → H, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = AsObjectInFunctorCategoryByValues( Hom, Yepis[2][1], Yepis[2][2] );
     
     ## The 2-Yoneda functor B → H, c ↦ Hom(-, -) × Hom(-, c) and ψ ↦ Hom(-, -) × Hom(-, ψ), where
-    ## Hom(-, -) × Hom(-, c) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(a, b) × Hom(b, c),
-    ## Hom(-, -) × Hom(-, ψ) = ⊔_[a ∈ B] ⊔_[b ∈ B] Hom(id_a, id_b) × Hom(id_b, ψ):
+    ## Hom(-, -) × Hom(-, c) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(a, b) × Hom(b, c),
+    ## Hom(-, -) × Hom(-, ψ) = ⊔_{a ∈ B} ⊔_{b ∈ B} Hom(id_a, id_b) × Hom(id_b, ψ):
     N2 = AsObjectInFunctorCategoryByValues( Hom, Yepis[3][1], Yepis[3][2] );
     
     ## The Yoneda composition is a natrual epimorphism from the 2-Yoneda functor to the Yoneda functor
@@ -1137,12 +1137,12 @@ end );
     
     Yepis = YonedaNaturalEpimorphisms( B );
     
-    ## The constant functor of 0-cells B → H, c ↦ B_0, ψ ↦ id_[B_0]
+    ## The constant functor of 0-cells B → H, c ↦ B_0, ψ ↦ id_{B_0}
     N0 = AsObjectInFunctorCategoryByValues( Hom, Yepis[1][1], Yepis[1][2] );
     
     ## The Yoneda functor B → H, c ↦ Hom(-, c), ψ ↦ Hom(-, ψ), where
-    ## Hom(-, c) = ⊔_[a ∈ B] Hom(a, c),
-    ## Hom(-, ψ) = ⊔_[a ∈ B] Hom(id_a, ψ):
+    ## Hom(-, c) = ⊔_{a ∈ B} Hom(a, c),
+    ## Hom(-, ψ) = ⊔_{a ∈ B} Hom(id_a, ψ):
     N1 = AsObjectInFunctorCategoryByValues( Hom, Yepis[2][1], Yepis[2][2] );
     
     ## The source fibration is a natrual morphism from the Yoneda functor to the constant functor of 0-cells
@@ -1338,7 +1338,7 @@ end );
     mors = SetOfGeneratingMorphisms( Source( F ) );
     v_mors = ValuesOfFunctor( F )[2];
     
-    s = "\\begin[array][ccc]\n ";
+    s = "\\begin{array}{ccc}\n ";
     
     for i in (1):(Length( objs ))
       
@@ -1365,7 +1365,7 @@ end );
             );
     end;
     
-    s = @Concatenation( s, "\\end[array]" );
+    s = @Concatenation( s, "\\end{array}" );
     
     return s;
     
@@ -1386,7 +1386,7 @@ end );
     
     v_objs = ValuesOnAllObjects( eta );
     
-    datum = "\\begin[array][ccc]\n";
+    datum = "\\begin{array}{ccc}\n";
     
     for i in (1):(Length( objs ))
       
@@ -1399,7 +1399,7 @@ end );
     
     end;
     
-    datum = @Concatenation( datum, "\\end[array]" );
+    datum = @Concatenation( datum, "\\end{array}" );
     
     if (OnlyDatum == true)
       
@@ -1409,9 +1409,9 @@ end );
       
       return @Concatenation(
                 LaTeXOutput( Source( eta ) ),
-                "\\xrightarrow[",
+                "\\xrightarrow{",
                 datum,
-                "]",
+                "}",
                 LaTeXOutput( Target( eta ) )
               );
     

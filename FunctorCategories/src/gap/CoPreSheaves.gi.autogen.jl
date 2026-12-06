@@ -1000,7 +1000,7 @@ end );
     mors = SetOfGeneratingMorphisms( Source( F ) );
     v_mors = ValuesOfCoPreSheaf( F )[2];
     
-    s = "\\begin[array][ccc]\n ";
+    s = "\\begin{array}{ccc}\n ";
     
     for i in (1):(Length( objs ))
       
@@ -1027,7 +1027,7 @@ end );
             );
     end;
     
-    s = @Concatenation( s, "\\end[array]" );
+    s = @Concatenation( s, "\\end{array}" );
     
     return s;
     
@@ -1048,7 +1048,7 @@ end );
     
     v_objs = ValuesOnAllObjects( eta );
     
-    datum = "\\begin[array][ccc]\n";
+    datum = "\\begin{array}{ccc}\n";
     
     for i in (1):(Length( objs ))
       
@@ -1061,7 +1061,7 @@ end );
     
     end;
     
-    datum = @Concatenation( datum, "\\end[array]" );
+    datum = @Concatenation( datum, "\\end{array}" );
     
     if (OnlyDatum == true)
       
@@ -1071,9 +1071,9 @@ end );
       
       return @Concatenation(
                 LaTeXOutput( Source( eta ) ),
-                "\\xrightarrow[",
+                "\\xrightarrow{",
                 datum,
-                "]",
+                "}",
                 LaTeXOutput( Target( eta ) )
               );
     
