@@ -58,7 +58,7 @@ GeneralizedMorphismsForCAP = "7d31831b-b58f-4001-85d4-aa36a35a28ea"
 
 [compat]
 MatricesForHomalg = "~0.1.12"
-CAP = "~0.8.26"
+CAP = "~0.8.27"
 MonoidalCategories = "~0.3.0"
 CartesianCategories = "~0.4.0"
 QuotientCategories = "~0.2.6"
