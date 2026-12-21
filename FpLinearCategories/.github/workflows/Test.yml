@@ -5,6 +5,8 @@ on:
     branches:
       - master
   pull_request:
+  schedule:
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +27,7 @@ jobs:
         # generated from .github/ci_test_groups.yml
         group:
           - group: "default"
-            files: ["AlgebroidFromDataTables.g.autogen.md", "GroebnerBasisInLinearClosureOfPathCategory.g.autogen.md", "QuotientCategoryOfLinearClosureOfPathCategory.g.autogen.md"]
+            files: ["AlgebroidFromDataTables.g.autogen.md", "GroebnerBasisInLinearClosureOfPathCategory.g.autogen.md", "QuotientCategoryOfLinearClosureOfPathCategory.g.autogen.md", "DataTablesOfLinearCategory.g.autogen.md", "DataTablesOfLinearCategoryEdgeCases.tst.autogen.md", "DecompositionOfMorphismInFinitelyGeneratedLinearCategory.g.autogen.md", "IdentityOverlaps.tst.autogen.md", "SetOfDefiningLinearRelationsOfLinearCategory.g.autogen.md"]
         julia-version:
           - '1.12'
           - '1.13'
