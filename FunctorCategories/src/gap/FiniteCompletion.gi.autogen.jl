@@ -81,13 +81,15 @@ end );
         [ IsString, IsFiniteCompletion ],
         
   function( name, finite_completion )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F = UnderlyingCategory( finite_completion );
+    C = UnderlyingCategory( finite_completion );
     
     Y = EmbeddingOfUnderlyingCategory( finite_completion );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, F[name] ] );
+    c = C[name];
+    
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if (IsObjectInFiniteCompletion( Yc ))
         
@@ -95,27 +97,29 @@ end );
         
     elseif (IsMorphismInFiniteCompletion( Yc ))
         
-        #if CanCompute( finite_completion, "IsMonomorphism" ))
-        #    IsMonomorphism( Yc );
-        #fi;
+        if (CanCompute( finite_completion, "IsMonomorphism" ))
+            IsMonomorphism( Yc );
+        end;
         
-        #if CanCompute( finite_completion, "IsSplitMonomorphism" ))
-        #    IsSplitMonomorphism( Yc );
-        #fi;
+        if (CanCompute( finite_completion, "IsEpimorphism" ))
+            IsEpimorphism( Yc );
+        end;
         
-        #if CanCompute( finite_completion, "IsEpimorphism" ))
-        #    IsEpimorphism( Yc );
-        #fi;
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
         
-        #if CanCompute( finite_completion, "IsSplitEpimorphism" ))
-        #    IsSplitEpimorphism( Yc );
-        #fi;
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
+        end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        #if CanCompute( finite_completion, "IsIsomorphism" ))
-        #    IsIsomorphism( Yc );
-        #fi;
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
+        end;
         
     end;
     
@@ -139,25 +143,3 @@ INSTALL_DOT_METHOD( IsFiniteCompletion );
     
 end );
 # =#
-
-##
-@InstallMethod( SetOfObjects,
-        "for a finite completion category",
-        [ IsFiniteCompletion ],
-        
-  function( finite_completion )
-    
-    return SetOfObjectsOfCategory( finite_completion );
-    
-end );
-
-##
-@InstallMethod( SetOfGeneratingMorphisms,
-        "for a finite completion category",
-        [ IsFiniteCompletion ],
-        
-  function( finite_completion )
-    
-    return SetOfGeneratingMorphismsOfCategory( finite_completion );
-    
-end );

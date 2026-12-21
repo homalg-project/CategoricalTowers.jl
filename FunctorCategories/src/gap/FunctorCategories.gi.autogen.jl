@@ -192,13 +192,24 @@ if (IsPackageMarkedForLoading( "Algebroids", ">= 2026.07-04" ))
         
         functor_on_morphisms =
           function ( new_source, morB_index, new_range )
-            local S;
+            local S_mor, S;
             
-            S = DecompositionOfMorphismInAlgebroid( ApplyFunctor( antipode, mors[morB_index] ) );
+            S_mor = ApplyFunctor( antipode, mors[morB_index] );
             
-            return Sum( List( S,
-                           s -> s[1] * PreComposeList( D, List( s[2],
-                                   t -> DualOnMorphisms( D, F( t ) ) ) ) ) );
+            S = DecompositionOfMorphismInFinitelyGeneratedLinearCategory( B, S_mor );
+            
+            return Sum( ListN( S[1], S[2],
+                           function ( c, word )
+                             
+                             ## the empty word represents the identity morphism
+                             if (IsEmpty( word ))
+                                 return c * DualOnMorphisms( D, F( IdentityMorphism( B, Source( S_mor ) ) ) );
+                             end;
+                             
+                             return c * PreComposeList( D, List( word,
+                                            t -> DualOnMorphisms( D, F( mors[1 + t] ) ) ) );
+                             
+                           end ) );
         
         end;
         
@@ -976,13 +987,15 @@ end );
         [ IsString, IsFunctorCategory ],
         
   function( name, Hom )
-    local opY, F, opYc;
+    local C, opY, c, opYc;
+    
+    C = Source( Hom );
     
     opY = YonedaEmbeddingOfOppositeOfSourceCategory( Hom );
     
-    F = SourceOfFunctor( opY );
+    c = C[name];
     
-    opYc = opY( F[name] );
+    opYc = opY( c );
     
     if (IsObjectInPreSheafCategory( opYc ))
         
@@ -994,22 +1007,26 @@ end );
             IsMonomorphism( opYc );
         end;
         
-        if (CanCompute( Hom, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( opYc );
+        ## the contravariant Yoneda embedding is fully faithful
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( opYc, IsSplitEpimorphism( c ) );
         end;
         
         if (CanCompute( Hom, "IsEpimorphism" ))
             IsEpimorphism( opYc );
         end;
         
-        if (CanCompute( Hom, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( opYc );
+        ## the contravariant Yoneda embedding is fully faithful
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( opYc, IsSplitMonomorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( Hom, "IsIsomorphism" ))
-            IsIsomorphism( opYc );
+        ## we add this here in case the logic is deactivated:
+        
+        ## the contravariant Yoneda embedding is fully faithful
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( opYc, IsIsomorphism( c ) );
         end;
         
     end;

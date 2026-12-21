@@ -77,13 +77,15 @@ end );
         [ IsString, IsFiniteCocompletion ],
         
   function( name, finite_cocompletion )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F = UnderlyingCategory( finite_cocompletion );
+    C = UnderlyingCategory( finite_cocompletion );
     
     Y = EmbeddingOfUnderlyingCategory( finite_cocompletion );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, F[name] ] );
+    c = C[name];
+    
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if (IsObjectInFiniteCocompletion( Yc ))
         
@@ -91,26 +93,28 @@ end );
         
     elseif (IsMorphismInFiniteCocompletion( Yc ))
         
-        #if CanCompute( finite_cocompletion, "IsMonomorphism" ))
-        #    IsMonomorphism( Yc );
-        #fi;
+        if (CanCompute( finite_cocompletion, "IsMonomorphism" ))
+            IsMonomorphism( Yc );
+        end;
         
-        #if CanCompute( finite_cocompletion, "IsSplitMonomorphism" ))
-        #    IsSplitMonomorphism( Yc );
-        #fi;
+        if (CanCompute( finite_cocompletion, "IsEpimorphism" ))
+            IsEpimorphism( Yc );
+        end;
         
-        #if CanCompute( finite_cocompletion, "IsEpimorphism" ))
-        #    IsEpimorphism( Yc );
-        #fi;
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
         
-        #if CanCompute( finite_cocompletion, "IsSplitEpimorphism" ))
-        #    IsSplitEpimorphism( Yc );
-        #fi;
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
+        end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( finite_cocompletion, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;
@@ -138,25 +142,3 @@ end );
 #= comment for Julia
 INSTALL_DOT_METHOD( IsCellInFiniteCocompletion );
 # =#
-
-##
-@InstallMethod( SetOfObjects,
-        "for a finite cocompletion category",
-        [ IsFiniteCocompletion ],
-        
-  function( finite_cocompletion )
-    
-    return SetOfObjectsOfCategory( finite_cocompletion );
-    
-end );
-
-##
-@InstallMethod( SetOfGeneratingMorphisms,
-        "for a finite cocompletion category",
-        [ IsFiniteCocompletion ],
-        
-  function( finite_cocompletion )
-    
-    return SetOfGeneratingMorphismsOfCategory( finite_cocompletion );
-    
-end );

@@ -781,45 +781,49 @@ end );
         [ IsString, IsCoPreSheafCategory ],
         
   function( name, coPSh )
-    local coY, F, coYc;
+    local C, Y, c, Yc;
     
-    coY = CoYonedaEmbeddingOfSourceCategory( coPSh );
+    C = Source( coPSh );
     
-    F = SourceOfFunctor( coY );
+    Y = CoYonedaEmbeddingOfSourceCategory( coPSh );
     
-    coYc = CallFuncListAtRuntime( ApplyFunctor, [ coY, F[name] ] );
+    c = C[name];
     
-    if (IsObjectInPreSheafCategory( coYc ))
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
+    
+    if (IsObjectInPreSheafCategory( Yc ))
         
-        SetIsProjective( coYc, true );
+        SetIsInjective( Yc, true );
         
-    elseif (IsMorphismInPreSheafCategory( coYc ))
+    elseif (IsMorphismInPreSheafCategory( Yc ))
         
         if (CanCompute( coPSh, "IsMonomorphism" ))
-            IsMonomorphism( coYc );
-        end;
-        
-        if (CanCompute( coPSh, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( coYc );
+            IsMonomorphism( Yc );
         end;
         
         if (CanCompute( coPSh, "IsEpimorphism" ))
-            IsEpimorphism( coYc );
+            IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( coPSh, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( coYc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( coPSh, "IsIsomorphism" ))
-            IsIsomorphism( coYc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;
     
-    return coYc;
+    return Yc;
     
 end );
 

@@ -24,9 +24,17 @@ ci_test_groups:
       - CategoryFromNerveData.g.autogen.md
       - DPO_Quivers.g.autogen.md
       - DecoratedFinQuivers.g.autogen.md
+  - group: FinBouquets_FinQuivers_FinReflexiveQuivers
+    files:
       - FinBouquets.g.autogen.md
       - FinQuivers.g.autogen.md
       - FinReflexiveQuivers.g.autogen.md
+  - group: Nerve_QuotientsOfAlgebroid
+    files:
       - NerveTruncatedInDegree2.g.autogen.md
-      - OptimizedCoYoneda.g.autogen.md
       - QuotientsOfAlgebroidFromDataTablesUsingPreSheaves.g.autogen.md
+  - group: Dedekind1stNumber_PreSheaves_Relative
+    files:
+      - Dedekind1stNumber.g.md
+      - PreSheavesOfPathCategories.g.autogen.md
+      - RelativeDiagonalEmbedding.g.autogen.md

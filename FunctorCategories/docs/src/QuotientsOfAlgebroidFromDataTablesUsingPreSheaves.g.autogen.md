@@ -71,11 +71,68 @@ julia> Perform( BasisOfExternalHom( D["3"], D["3"] ), Display )
 <1*e:(3) → (3)>
 <1*e^2:(3) → (3)>
 
+julia> D_0 = AlgebroidFromDataTables( qA; keep_zero_objects = true )
+Q-algebroid( {0,1,2,3}[e:3→3] ) defined by 4 objects and 1 generating morphism
+
+julia> List( SetOfObjects( D_0 ), IsZeroForObjects ) == [ true, true, true, false ]
+true
+
+julia> D_0 = AlgebroidFromDataTables( qA,
+                        keep_zero_objects = true,
+                        keep_zero_generating_morphisms = true )
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+
+julia> List( SetOfGeneratingMorphisms( D_0 ), IsZeroForMorphisms ) == [ true, true, true, true, false ]
+true
+
+julia> Perform( SetOfDefiningLinearRelations( D_0 ), Display )
+[ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+[ 0, 0, [ 1 ], [ [  ] ] ]
+[ 1, 1, [ 1 ], [ [  ] ] ]
+[ 2, 2, [ 1 ], [ [  ] ] ]
+
+julia> PSh_0 = PreSheaves( D_0 );
+
+julia> ViewObj( List( SetOfObjects( D_0 ), o -> RankOfObject( PSh_0["3"]( o ) ) ) )
+[ 0, 0, 0, 3 ]
+
+julia> IsWellDefined( PSh_0["3"] )
+true
+
+julia> IsAdmissibleAlgebroid( D_0 )
+false
+
+julia> qA_a = QuotientCategory( A, [ A.a ] );
+
+julia> AlgebroidFromDataTables( qA_a )
+Q-algebroid( {0,1,2,3}[b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 4 generating morphisms
+
+julia> D_a = AlgebroidFromDataTables( qA_a; keep_zero_generating_morphisms = true )
+Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+
+julia> D_a.a
+<0:(0) → (1)>
+
+julia> ViewObj( SetOfDefiningLinearRelations( D_a ) )
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ], [ 0, 1, [ 1 ], [ [ 0 ] ] ] ]
+
 julia> data_tables = DataTablesOfLinearCategory( quo_kC );
 
 julia> data_tables_Z = ShallowCopy( data_tables );
 
 julia> data_tables_Z[1] = HomalgRingOfIntegers();
+
+julia> data_tables_Z[4] = List( data_tables[4], matrices -> List( matrices,
+            mat -> List( mat, row -> List( row, c -> c / data_tables_Z[1] ) ) ) );
+
+julia> data_tables_Z[5] = List( data_tables[5], matrices -> List( matrices,
+            mat -> List( mat, row -> List( row, c -> c / data_tables_Z[1] ) ) ) );
+
+julia> data_tables_Z[7] = List( data_tables[7],
+            r -> [ r[1], r[2], List( r[3], c -> c / data_tables_Z[1] ), r[4] ] );
 
 julia> B = AlgebroidFromDataTables( data_tables_Z )
 Z-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by

@@ -347,13 +347,15 @@ end );
         [ IsString, IsCategoryOfBouquets ],
         
   function ( name, category_of_bouquets )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F = UnderlyingCategory( category_of_bouquets );
+    C = UnderlyingCategory( category_of_bouquets );
     
     Y = EmbeddingOfUnderlyingCategory( category_of_bouquets );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, name / F ] );
+    c = name / C;
+    
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if (IsObjectInCategoryOfBouquets( Yc ))
         
@@ -365,22 +367,24 @@ end );
             IsMonomorphism( Yc );
         end;
         
-        if (CanCompute( category_of_bouquets, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
         if (CanCompute( category_of_bouquets, "IsEpimorphism" ))
             IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( category_of_bouquets, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( category_of_bouquets, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;
