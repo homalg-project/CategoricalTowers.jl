@@ -7,3 +7,5 @@ ci_test_groups:
       - TerminalCategory.g.md
       - TerminalCategoryMonoidal.tst.autogen.md
       - TerminalCategoryTopos.tst.autogen.md
+      - LeftFiberMorphism.g.autogen.md
+      - RightFiberMorphism.g.autogen.md
