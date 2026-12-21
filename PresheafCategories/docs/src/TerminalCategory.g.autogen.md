@@ -20,12 +20,14 @@ true
 julia> Display( T )
 A CAP category with name PreSheaves( InitialCategory( ), InitialCategory( ) ):
 
-127 primitive operations were used to derive 662 operations for this category which algorithmically
+134 primitive operations were used to derive 692 operations for this category which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsFiniteCategory
+* IsFinitelyPresentedCategory
+* IsFinitelyPresentedLinearCategory
 * IsEquippedWithHomomorphismStructure
-* IsLinearCategoryOverCommutativeRing
+* IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 * IsLeftClosedMonoidalCategory
 * IsLeftCoclosedMonoidalCategory
 * IsBicartesianCoclosedCategory
@@ -35,9 +37,6 @@ A CAP category with name PreSheaves( InitialCategory( ), InitialCategory( ) ):
 * IsAbelianCategoryWithEnoughProjectives
 * IsAdditiveMonoidalCategory
 * IsElementaryTopos
-and not yet algorithmically
-* IsFinitelyPresentedCategory
-* IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 and furthermore mathematically
 * IsLocallyOfFiniteInjectiveDimension
 * IsLocallyOfFiniteProjectiveDimension

@@ -5,14 +5,14 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's PresheafCategories v2026.12-01
-version = "0.1.10"
+# Transpiled from GAP's PresheafCategories v2026.12-06
+version = "0.1.11"
 
-# Current dependencies of GAP's PresheafCategories v2026.12-01
+# Current dependencies of GAP's PresheafCategories v2026.12-06
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   MatricesForHomalg >= 2026.04-01
-#   CAP >= 2026.05-02
+#   CAP >= 2026.12-15
 #   MonoidalCategories >= 2026.06-01
 #   CartesianCategories >= 2026.06-01
 #   ToolsForCategoricalTowers >= 2025.03-02
@@ -32,7 +32,7 @@ Toposes = "36a15fe6-6211-457f-8fdb-aa2e0d2f3052"
 [extensions]
 
 [compat]
-CAP = "~0.8.17"
+CAP = "0.9"
 MatricesForHomalg = "~0.1.6"
 LinearAlgebraForCAP = "~0.2.3"
 MonoidalCategories = "~0.2.15, 0.3"
