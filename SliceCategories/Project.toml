@@ -5,10 +5,10 @@ authors = [
 	"Tom Kuhmichel <tom.kuhmichel@student.uni-siegen.de>"
 ]
 
-# Transpiled from GAP's SliceCategories v2026.12-01
-version = "0.1.1"
+# Transpiled from GAP's SliceCategories v2026.12-02
+version = "0.1.2"
 
-# Current dependencies of GAP's SliceCategories v2026.12-01
+# Current dependencies of GAP's SliceCategories v2026.12-02
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   CAP >= 2026.05-02
@@ -37,7 +37,7 @@ FreydCategoriesForCAP = "cec356e3-7627-4f73-8308-af32cbf46c2b"
 [extensions]
 
 [compat]
-CAP = "~0.8.19"
+CAP = "0.9"
 MonoidalCategories = "~0.3.3"
 CartesianCategories = "~0.4.4"
 ToolsForCategoricalTowers = "~0.1.12"
