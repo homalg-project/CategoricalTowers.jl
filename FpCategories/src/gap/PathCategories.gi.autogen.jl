@@ -42,14 +42,14 @@
     
     C.admissible_order = admissible_order;
     
-    SetIsFinitelyPresentedCategory( C, true );
-    
     SetUnderlyingQuiver( C, q );
     
     SetDefiningTripleOfUnderlyingQuiver( C,
             Triple( NumberOfObjects( q ),
                     NumberOfMorphisms( q ),
                     ListN( IndicesOfSources( q ), IndicesOfTargets( q ), ( s, t ) -> PairGAP( -1 + s, -1 + t ) ) ) );
+    
+    SetIsFinitelyPresentedCategory( C, true );
     
     if (skeletal == true)
         SetIsSkeletalCategory( C, true );
@@ -61,6 +61,7 @@
              "DefiningTripleOfUnderlyingQuiver",
              "SetOfObjectsAsUnresolvableAttribute",
              "SetOfGeneratingMorphismsAsUnresolvableAttribute",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "ExternalHoms",
              ],
            );
@@ -206,6 +207,22 @@
     end );
     
     ##
+    AddSetOfDefiningRelationsOfCategory( C,
+      function ( C )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", C ) );
+        
+    end );
+    
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( C,
+      function ( C, mor )
+        
+        return List( MorphismIndices( mor ), i -> -1 + IntGAP( i ) );
+        
+    end );
+    
+    ##
     AddRandomObjectByInteger( C,
       function ( C, n )
         
@@ -321,6 +338,17 @@ end );
   function( cat )
     
     return SetOfGeneratingMorphismsAsUnresolvableAttribute( cat );
+    
+end );
+
+##
+@InstallMethod( SetOfDefiningRelations,
+        "for a path category",
+        [ IsPathCategory ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsAsUnresolvableAttribute( cat );
     
 end );
 
@@ -1310,17 +1338,6 @@ end );
 end );
 
 ##
-@InstallMethod( RelationsAmongGeneratingMorphisms,
-        "for a path category",
-        [ IsPathCategory ],
-        
-  function( C )
-    
-    return [ ];
-    
-end );
-
-##
 @InstallMethod( CategoryFromNerveData,
         "for a path category",
         [ IsPathCategory ],
@@ -1341,7 +1358,7 @@ end );
                         nerve_data = NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms = DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations = RelationsAmongGeneratingMorphisms( C ),
+                        relations = SetOfDefiningRelations( C ),
                         labels = [ List( SetOfObjects( C ), ObjectLabel ), List( SetOfGeneratingMorphisms( C ), MorphismLabel ) ],
                         properties = ListKnownCategoricalProperties( C ) )
                   ; no_precompiled_code = no_precompiled_code,
