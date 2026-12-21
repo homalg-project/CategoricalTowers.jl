@@ -1688,6 +1688,47 @@ end ) );
         
     end );
     
+    ##
+    AddSetOfGeneratingMorphismsOfCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_morphisms", UI ) );
+        
+    end );
+    
+    ## the unique endomorphism is the identity morphism, which is represented by the empty word
+    AddDecompositionOfMorphismInFinitelyGeneratedCategory( UI,
+      function( UI, morphism )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", UI ) );
+        
+    end, 1 );
+    
+    ## the unique endomorphism is the zero morphism, which is represented by the empty linear combination
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( UI,
+      function( UI, morphism )
+        
+        return PairGAP( CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_elements_of_commutative_semiring_of_linear_structure", UI ) ),
+                     CapJitTypedExpression( [ ], () -> CapJitDataTypeOfListOf( CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_of_integers", UI ) ) ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_relations", UI ) );
+        
+    end, 1 );
+    
+    ##
+    AddSetOfDefiningLinearRelationsOfLinearCategory( UI,
+      function( UI )
+        
+        return CapJitTypedExpression( [ ], () -> CAP_INTERNAL_GET_DATA_TYPE_FROM_STRING( "list_for_defining_linear_relations", UI ) );
+        
+    end, 1 );
+    
     if (FinalizeCategory)
         Finalize( UI );
     end;
@@ -1793,18 +1834,19 @@ end );
         [ IsString, IsFiniteStrictCoproductCompletion ],
         
   function( name, UC )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C = UnderlyingCategory( UC );
     
     Y = EmbeddingOfUnderlyingCategory( UC );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, C[name] ] );
+    c = C[name];
+    
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if (IsObjectInFiniteStrictCoproductCompletion( Yc ))
-
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
+        
+        SetIsProjective( Yc, true );
         
     elseif (IsMorphismInFiniteStrictCoproductCompletion( Yc ))
         
@@ -1812,22 +1854,24 @@ end );
             IsMonomorphism( Yc );
         end;
         
-        if (CanCompute( UC, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
         if (CanCompute( UC, "IsEpimorphism" ))
             IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( UC, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( UC, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;
