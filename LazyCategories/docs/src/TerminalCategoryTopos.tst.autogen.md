@@ -1,7 +1,7 @@
 
 
 ```jldoctest
-julia> using CAP, CartesianCategories, MonoidalCategories, AdditiveClosuresForCAP, ToolsForCategoricalTowers, Toposes, LazyCategories
+julia> using CAP, CartesianCategories, MonoidalCategories, AdditiveClosuresForCAP, ToolsForCategoricalTowers, Toposes, FinSetsForCAP, LazyCategories
 
 
 julia> true

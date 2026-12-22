@@ -320,76 +320,6 @@ end );
 end );
 
 ##
-@InstallMethod( EmbeddingOfUnderlyingCategory,
-        "for a category of decorated quivers",
-        [ IsCategoryOfDecoratedQuivers ],
-        
-  function ( category_of_quivers )
-    local Y, U;
-    
-    Y = YonedaEmbedding( UnderlyingCategory( category_of_quivers ) );
-    
-    U = CapFunctor( "UnwrappingFunctor", RangeOfFunctor( Y ), category_of_quivers );
-    
-    AddObjectFunction( U,
-            F -> CreateDecoratedQuiver( category_of_quivers, Triple( Cardinality( F.V ), Cardinality( F.A ), ListN( AsList( F.s ), AsList( F.t ), ( s, t ) -> PairGAP( s, t ) ) ) ) );
-    
-    AddMorphismFunction( U,
-            ( source, eta, range ) -> CreateDecoratedQuiverMorphism( category_of_quivers, source, PairGAP( AsList( eta.V ), AsList( eta.A ) ), range ) );
-    
-    return PreCompose( Y, U );
-    
-end );
-
-##
-@InstallMethod( /,
-        "for a string and a category of decorated quivers",
-        [ IsString, IsCategoryOfDecoratedQuivers ],
-        
-  function ( name, category_of_quivers )
-    local F, Y, Yc;
-    
-    F = UnderlyingCategory( category_of_quivers );
-    
-    Y = EmbeddingOfUnderlyingCategory( category_of_quivers );
-    
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, name / F ] );
-    
-    if (IsObjectInCategoryOfDecoratedQuivers( Yc ))
-        
-        SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInCategoryOfDecoratedQuivers( Yc ))
-        
-        if (CanCompute( category_of_quivers, "IsMonomorphism" ))
-            IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( category_of_quivers, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( category_of_quivers, "IsEpimorphism" ))
-            IsEpimorphism( Yc );
-        end;
-        
-        if (CanCompute( category_of_quivers, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
-        end;
-        
-        ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( category_of_quivers, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
-        end;
-        
-    end;
-    
-    return Yc;
-    
-end );
-
-##
 @InstallMethod( /,
         "for a string and an object in a category of decorated quivers",
         [ IsString, IsObjectInCategoryOfDecoratedQuivers ],
@@ -412,7 +342,6 @@ end );
 end );
 
 #= comment for Julia
-INSTALL_DOT_METHOD( IsCategoryOfDecoratedQuivers );
 INSTALL_DOT_METHOD( IsObjectInCategoryOfDecoratedQuivers );
 INSTALL_DOT_METHOD( IsMorphismInCategoryOfDecoratedQuivers );
 

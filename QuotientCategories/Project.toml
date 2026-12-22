@@ -4,13 +4,13 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's QuotientCategories v2026.12-01
-version = "0.2.9"
+# Transpiled from GAP's QuotientCategories v2026.12-04
+version = "0.2.10"
 
-# Current dependencies of GAP's QuotientCategories v2026.12-01
+# Current dependencies of GAP's QuotientCategories v2026.12-04
 # NeededOtherPackages:
 #   MatricesForHomalg >= 2026.04-01
-#   CAP >= 2026.04-02
+#   CAP >= 2026.12-12
 #   ToolsForCategoricalTowers >= 2026.05-01
 # SuggestedOtherPackages:
 
@@ -29,7 +29,7 @@ LinearAlgebraForCAP = "3dc4824f-14ac-4ab7-8a60-75dbcd4a9d60"
 [compat]
 julia = "1.11, 1.12"
 MatricesForHomalg = "~0.1.4"
-CAP = "~0.8.17"
+CAP = "0.9"
 MonoidalCategories = "~0.2.15, 0.3"
 CartesianCategories = "~0.3.15, 0.4"
 ToolsForCategoricalTowers = "~0.1.12"

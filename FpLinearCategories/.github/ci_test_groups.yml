@@ -7,3 +7,8 @@ ci_test_groups:
       - AlgebroidFromDataTables.g.autogen.md
       - GroebnerBasisInLinearClosureOfPathCategory.g.autogen.md
       - QuotientCategoryOfLinearClosureOfPathCategory.g.autogen.md
+      - DataTablesOfLinearCategory.g.autogen.md
+      - DataTablesOfLinearCategoryEdgeCases.tst.autogen.md
+      - DecompositionOfMorphismInFinitelyGeneratedLinearCategory.g.autogen.md
+      - IdentityOverlaps.tst.autogen.md
+      - SetOfDefiningLinearRelationsOfLinearCategory.g.autogen.md

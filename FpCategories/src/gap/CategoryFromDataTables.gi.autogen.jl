@@ -70,7 +70,7 @@
     
     SetIndicesOfGeneratingMorphisms( C, input_record.indices_of_generating_morphisms );
     SetDecompositionIndicesOfAllMorphisms( C, input_record.decomposition_of_all_morphisms );
-    SetRelationsAmongGeneratingMorphisms( C, input_record.relations );
+    SetSetOfDefiningRelationsAsUnresolvableAttribute( C, input_record.relations );
     
     C.labels = input_record.labels;
     
@@ -100,7 +100,7 @@
            [ "DefiningTripleOfUnderlyingQuiver",
              "IndicesOfGeneratingMorphisms",
              "DecompositionIndicesOfAllMorphisms",
-             "RelationsAmongGeneratingMorphisms",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "DataTables",
              ] );
     
@@ -111,6 +111,7 @@
        @rec( DefiningTripleOfUnderlyingQuiver = ( ) -> EvalString( DefiningTripleOfUnderlyingQuiverAsENHANCED_SYNTAX_TREE( DefiningTripleOfUnderlyingQuiver( C ) ) ),
             IndicesOfGeneratingMorphisms = ( ) -> EvalString( IndicesOfGeneratingMorphismsAsENHANCED_SYNTAX_TREE( IndicesOfGeneratingMorphisms( C ) ) ),
             DecompositionIndicesOfAllMorphisms = ( ) -> EvalString( DecompositionIndicesOfAllMorphismsAsENHANCED_SYNTAX_TREE( DecompositionIndicesOfAllMorphisms( C ) ) ),
+            SetOfDefiningRelationsAsUnresolvableAttribute = () -> EvalString( DecompositionIndicesOfAllMorphismsAsENHANCED_SYNTAX_TREE( SetOfDefiningRelationsAsUnresolvableAttribute( C ) ) ),
             DataTables = ( ) -> EvalString( DataTablesAsENHANCED_SYNTAX_TREE( DataTables( C ) ) ),
             );
         
@@ -182,6 +183,14 @@
         mors = SetOfMorphismsOfFiniteCategory( C );
         
         return List( IndicesOfGeneratingMorphisms( C ), i -> mors[1 + i] );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( C,
+      function( C )
+        
+        return SetOfDefiningRelationsAsUnresolvableAttribute( C );
         
     end );
     
@@ -364,7 +373,7 @@ end ) );
                         data_tables = DataTablesOfCategory( C ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms = DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations = RelationsAmongGeneratingMorphisms( C ),
+                        relations = SetOfDefiningRelations( C ),
                         labels = [ List( SetOfObjects( C ), ObjectLabel ), List( SetOfGeneratingMorphisms( C ), MorphismLabel ) ],
                         properties = ListKnownCategoricalProperties( C ) )
                   ; no_precompiled_code = no_precompiled_code,
@@ -392,7 +401,7 @@ end ) );
                         data_tables = DataTablesOfCategory( C ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms = DecompositionIndicesOfAllMorphismsFromHomStructure( C ),
-                        relations = RelationsAmongGeneratingMorphisms( C ),
+                        relations = SetOfDefiningRelations( C ),
                         labels = [ List( SetOfObjects( C ), o -> ObjectLabel( UnderlyingCell( o ) ) ),
                                 List( SetOfGeneratingMorphisms( C ), m -> MorphismLabel( CanonicalRepresentative( m ) ) ) ],
                         properties = ListKnownCategoricalProperties( C ) )
@@ -421,7 +430,7 @@ end ) );
                         data_tables = DataTablesOfCategory( C ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphisms( C ),
                         decomposition_of_all_morphisms = DecompositionIndicesOfAllMorphisms( C ),
-                        relations = RelationsAmongGeneratingMorphisms( C ),
+                        relations = SetOfDefiningRelations( C ),
                         labels = C.labels,
                         properties = ListKnownCategoricalProperties( C ) )
                   ; no_precompiled_code = no_precompiled_code,
@@ -449,6 +458,17 @@ end );
   function( cat )
     
     return SetOfGeneratingMorphismsOfCategory( cat );
+    
+end );
+
+##
+@InstallMethod( SetOfDefiningRelations,
+        "for a category from data tabels",
+        [ IsCategoryFromDataTables ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsOfCategory( cat );
     
 end );
 
@@ -573,7 +593,7 @@ INSTALL_DOT_METHOD( IsCategoryFromDataTables );
                         nerve_data = NerveTruncatedInDegree2Data( C ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphismsFromHomStructure( C ),
                         decomposition_of_all_morphisms = DecompositionIndicesOfAllMorphisms( C ),
-                        relations = RelationsAmongGeneratingMorphisms( C ),
+                        relations = SetOfDefiningRelations( C ),
                         labels = C.labels,
                         properties = ListKnownCategoricalProperties( C ) )
                   ; no_precompiled_code = no_precompiled_code,
@@ -591,9 +611,9 @@ end ) );
     
     C_from_nerve = CategoryFromNerveData( C );
     
-    Cop = OppositeOfObjectFiniteCategory( C_from_nerve );
+    Cop = CallFuncListAtRuntime( OppositeOfObjectFiniteCategory, [ C_from_nerve ] );
     
-    C_op = CategoryFromDataTables( Cop );
+    C_op = CallFuncListAtRuntime( CategoryFromDataTables, [ Cop ] );
     
     SetOppositeOfObjectFiniteCategory( C_op, C );
 
@@ -621,7 +641,7 @@ end );
     AddMorphismFunction( F,
       function ( F_s, mor, F_t )
         
-        return PreComposeList( D, F_s, imgs_of_gmors[1 + DecompositionIndicesOfMorphism( C, mor )], F_t );
+        return PreComposeList( D, F_s, imgs_of_gmors[1 + DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor )], F_t );
         
     end );
     
@@ -690,9 +710,10 @@ end );
     s = IndexOfObject( Source( mor ) );
     t = IndexOfObject( Target( mor ) );
     
+    ## the i-th generating morphism of C_op is the opposite of the i-th generating morphism of C
     return PreComposeList( C_op,
                    SetOfObjects( C_op )[1 + t],
-                   SetOfGeneratingMorphisms( C_op )[1 + Reversed( DecompositionIndicesOfMorphism( C, mor ) )],
+                   SetOfGeneratingMorphisms( C_op )[1 + Reversed( DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ) )],
                    SetOfObjects( C_op )[1 + s] );
     
 end );
@@ -807,7 +828,7 @@ end );
             pos = labels[1][pos];
         else
             pos = JoinStringsWithSeparator(
-                           List( DecompositionIndicesOfMorphism( C, mor ), i -> labels[2][1 + i] ),
+                           List( CallFuncListAtRuntime( DecompositionOfMorphismInFinitelyGeneratedCategory, [ C, mor ] ), i -> labels[2][1 + i] ),
                            "*" );
         end;
     end;

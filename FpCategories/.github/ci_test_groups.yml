@@ -12,3 +12,5 @@ ci_test_groups:
       - NerveTruncatedInDegree2AsFunctor.g.autogen.md
       - PathCategory.g.autogen.md
       - YonedaCompositionAsNaturalEpimorphism.g.autogen.md
+      - DecompositionOfMorphismInFinitelyGeneratedCategory.g.autogen.md
+      - IdentityOverlaps.tst.autogen.md

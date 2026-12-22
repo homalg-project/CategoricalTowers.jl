@@ -237,11 +237,11 @@
                   
                   i_arg = @NTupleGAP( number_of_arguments, input_arguments... );
                   
-                  return MorphismConstructor( cat, top_source, operation_name( underlying_cat, sequence_of_arguments... ), top_range );
+                  return MorphismConstructor( cat, top_source, operation_name( sequence_of_arguments... ), top_range );
         
         end
         """,
-        @rec( sequence_of_arguments =
+        @rec( sequence_of_arguments = @Concatenation( [ "underlying_cat" ],
              List( (2):(Length( info.filter_list )),
                    function( j )
                      local type;
@@ -260,7 +260,7 @@
                          Error( "can only deal with \"integer\", \"object\", \"morphism\", \"list_of_objects\", \"list_of_morphisms\"" );
                      end;
                      
-                  end ) ) ), OperationWeight( ambient_cat, name ) );
+                  end ) ) ) ), OperationWeight( ambient_cat, name ) );
     
     end;
     
@@ -465,9 +465,20 @@ end );
         "for a quotient category",
         [ IsQuotientCategory ],
         
-  function( cat )
+  function( quotient_cat )
     
-    return SetOfObjectsOfCategory( cat );
+    return SetOfObjectsOfCategory( quotient_cat );
+    
+end );
+
+##
+@InstallMethod( SetOfGeneratingMorphisms,
+        "for a quotient category",
+        [ IsQuotientCategory ],
+        
+  function( quotient_cat )
+    
+    return SetOfGeneratingMorphismsOfCategory( quotient_cat );
     
 end );
 

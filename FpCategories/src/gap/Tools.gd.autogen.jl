@@ -61,6 +61,8 @@ end;
 @DeclareAttribute( "IndicesOfGeneratingMorphismsFromHomStructure",
         IsCapCategory );
 
+#! @InsertChunk DecompositionOfMorphismInFinitelyGeneratedCategory
+
 #! @Description
 #!  The opposite category of a finite category <A>C</A>.
 #! @Arguments C

@@ -64,6 +64,7 @@
 #! @Group FiniteCompletion
 @DeclareOperation( "FiniteCompletion",
         [ IsCapCategory ] );
+#! @InsertChunk RelativeDiagonalEmbedding
 
 #! @Arguments B, H
 #! @Group FiniteCompletion

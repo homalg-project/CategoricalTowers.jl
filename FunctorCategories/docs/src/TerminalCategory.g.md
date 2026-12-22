@@ -22,10 +22,12 @@ true
 julia> Display( T )
 A CAP category with name FiniteCompletion( InitialCategory( ) ):
 
-133 primitive operations were used to derive 671 operations for this category which algorithmically
+138 primitive operations were used to derive 685 operations for this category which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsFiniteCategory
+* IsFinitelyPresentedCategory
+* IsFinitelyPresentedLinearCategory
 * IsEquippedWithHomomorphismStructure
 * IsLinearCategoryOverCommutativeRingWithFinitelyGeneratedFreeExternalHoms
 * IsLeftClosedMonoidalCategory
@@ -55,7 +57,6 @@ A CAP category with name FiniteCompletion( InitialCategory( ) ):
 * IsSymmetricCoclosedMonoidalLattice
 * IsBooleanAlgebra
 and furthermore mathematically
-* IsFinitelyPresentedLinearCategory
 * IsLinearClosureOfACategory
 * IsLocallyOfFiniteInjectiveDimension
 * IsLocallyOfFiniteProjectiveDimension

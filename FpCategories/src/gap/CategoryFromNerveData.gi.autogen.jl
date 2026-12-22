@@ -74,7 +74,7 @@
     
     SetIndicesOfGeneratingMorphisms( C, input_record.indices_of_generating_morphisms );
     SetDecompositionIndicesOfAllMorphisms( C, input_record.decomposition_of_all_morphisms );
-    SetRelationsAmongGeneratingMorphisms( C, input_record.relations );
+    SetSetOfDefiningRelationsAsUnresolvableAttribute( C, input_record.relations );
     
     C.labels = input_record.labels;
     
@@ -98,7 +98,7 @@
            [ "NerveData",
              "IndicesOfGeneratingMorphisms",
              "DecompositionIndicesOfAllMorphisms",
-             "RelationsAmongGeneratingMorphisms",
+             "SetOfDefiningRelationsAsUnresolvableAttribute",
              "DefiningTripleOfUnderlyingQuiver",
              ] );
     
@@ -159,6 +159,14 @@
      function( C )
         
         return List( IndicesOfGeneratingMorphisms( C ), i -> CreateMorphism( C, i ) );
+        
+    end );
+    
+    ##
+    AddSetOfDefiningRelationsOfCategory( C,
+      function( C )
+        
+        return SetOfDefiningRelationsAsUnresolvableAttribute( C );
         
     end );
     
@@ -575,6 +583,17 @@ end );
 end );
 
 ##
+@InstallMethod( SetOfDefiningRelations,
+        "for a category from nerve data",
+        [ IsCategoryFromNerveData ],
+        
+  function( cat )
+    
+    return SetOfDefiningRelationsOfCategory( cat );
+    
+end );
+
+##
 @InstallMethod( Size,
         "for a category from nerve data",
         [ IsCategoryFromNerveData ],
@@ -801,7 +820,7 @@ end );
                         nerve_data = OppositeNerveData( NerveData( C ) ),
                         indices_of_generating_morphisms = IndicesOfGeneratingMorphisms( C ),
                         decomposition_of_all_morphisms = TransposedMat( List( DecompositionIndicesOfAllMorphisms( C ), s -> List( s, t -> List( t, Reversed ) ) ) ),
-                        relations = List( RelationsAmongGeneratingMorphisms( C ), pair -> PairGAP( Reversed( pair[1] ), Reversed( pair[2] ) ) ),
+                        relations = List( SetOfDefiningRelations( C ), quadruple -> @NTupleGAP( 4, quadruple[2], quadruple[1], Reversed( quadruple[3] ), Reversed( quadruple[4] ) ) ),
                         labels = C.labels,
                         properties = ListKnownCategoricalProperties( Opposite( C ) ) ) );
     
@@ -814,7 +833,7 @@ end );
                          nerve_data = CallFuncListAtRuntime( NerveTruncatedInDegree2Data, [ Cop ] ),
                          indices_of_generating_morphisms = CallFuncListAtRuntime( IndicesOfGeneratingMorphismsFromHomStructure, [ Cop ] ),
                          decomposition_of_all_morphisms = CallFuncListAtRuntime( DecompositionIndicesOfAllMorphisms, [ Cop ] ),
-                         relations = RelationsAmongGeneratingMorphisms( Cop ),
+                         relations = CallFuncListAtRuntime( SetOfDefiningRelations, [ Cop ] ),
                          labels = Cop.labels,
                          properties = ListKnownCategoricalProperties( Cop ) ) );
     
@@ -997,7 +1016,7 @@ end );
             pos = labels[1][pos];
         else
             pos = JoinStringsWithSeparator(
-                           List( DecompositionIndicesOfAllMorphisms( C )[1+t][1+s][1 + HomStructure( mor )(0)], i -> labels[2][1 + i] ),
+                           List( DecompositionOfMorphismInFinitelyGeneratedCategory( C, mor ), i -> labels[2][1 + i] ),
                            "⋅" );
         end;
     end;

@@ -18,10 +18,8 @@ julia> ViewObj( mors )
 [ [id(C0)]:(C0) → (C0), [id]:(C1) → (C0), [s]:(C0) → (C1), [t]:(C0) → (C1),
   [id(C1)]:(C1) → (C1), [id⋅s]:(C1) → (C1), [id⋅t]:(C1) → (C1) ]
 
-julia> ViewObj( List( mors, DecompositionOfMorphismInCategory ) )
-[ [  ], [ [id]:(C1) → (C0) ], [ [s]:(C0) → (C1) ], [ [t]:(C0) → (C1) ],
-  [  ], [ [id]:(C1) → (C0), [s]:(C0) → (C1) ],
-  [ [id]:(C1) → (C0), [t]:(C0) → (C1) ] ]
+julia> ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) )
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 
 julia> C = CategoryFromDataTables( Delta1 )
 PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
@@ -36,10 +34,8 @@ julia> ViewObj( morsC )
 [ (C0)-[(C0)]->(C0), (C1)-[(id)]->(C0), (C0)-[(s)]->(C1), (C0)-[(t)]->(C1),
   (C1)-[(C1)]->(C1), (C1)-[(id*s)]->(C1), (C1)-[(id*t)]->(C1) ]
 
-julia> ViewObj( List( morsC, DecompositionOfMorphismInCategory ) )
-[ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],
-  [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],
-  [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ]
+julia> ViewObj( List( morsC, DecompositionOfMorphismInFinitelyGeneratedCategory ) )
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 
 julia> NerveTruncatedInDegree2Data( C ) == NerveTruncatedInDegree2Data( Delta1 )
 true
@@ -55,11 +51,12 @@ A CAP category with name
 PathCategory( FinQuiver( "Delta(C0,C1)[id:C1→C0,s:C0→C1,t:C0→C1]" ) )
 / [ s⋅id == id(C0), t⋅id == id(C0) ]:
 
-19 primitive operations were used to derive 55 operations for this category
+20 primitive operations were used to derive 67 operations for this category
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsFiniteCategory
+* IsFinitelyPresentedCategory
 * IsEquippedWithHomomorphismStructure
 
 julia> C0 = CreateObject( C, 0 )
@@ -223,10 +220,8 @@ julia> ViewObj( List( mors, OppositeMorphismInOppositeCategoryFromDataTables ) )
 [ (C0)-[(C0)]->(C0), (C0)-[(id)]->(C1), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0),
 (C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ]
 
-julia> ViewObj( List( mors, DecompositionOfMorphismInCategory ) )
-[ [  ], [ (C1)-[(id)]->(C0) ], [ (C0)-[(s)]->(C1) ], [ (C0)-[(t)]->(C1) ],
-  [  ], [ (C1)-[(id)]->(C0), (C0)-[(s)]->(C1) ],
-  [ (C1)-[(id)]->(C0), (C0)-[(t)]->(C1) ] ]
+julia> ViewObj( List( mors, DecompositionOfMorphismInFinitelyGeneratedCategory ) )
+[ [  ], [ 0 ], [ 1 ], [ 2 ], [  ], [ 0, 1 ], [ 0, 2 ] ]
 
 julia> C_op = OppositeOfObjectFiniteCategory( C )
 Opposite(
@@ -248,9 +243,7 @@ julia> ViewObj( mors_op )
 [ (C0)-[(C0)]->(C0), (C1)-[(s)]->(C0), (C1)-[(t)]->(C0), (C0)-[(id)]->(C1),
   (C1)-[(C1)]->(C1), (C1)-[(s*id)]->(C1), (C1)-[(t*id)]->(C1) ]
 
-julia> ViewObj( List( mors_op, DecompositionOfMorphismInCategory ) )
-[ [  ], [ (C1)-[(s)]->(C0) ], [ (C1)-[(t)]->(C0) ], [ (C0)-[(id)]->(C1) ],
-  [  ], [ (C1)-[(s)]->(C0), (C0)-[(id)]->(C1) ],
-  [ (C1)-[(t)]->(C0), (C0)-[(id)]->(C1) ] ]
+julia> ViewObj( List( mors_op, DecompositionOfMorphismInFinitelyGeneratedCategory ) )
+[ [  ], [ 1 ], [ 2 ], [ 0 ], [  ], [ 1, 0 ], [ 2, 0 ] ]
 
 ```

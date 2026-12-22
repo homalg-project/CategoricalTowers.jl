@@ -265,43 +265,15 @@ end );
         [ IsString, IsCategoryOfColimitQuivers ],
         
   function( name, ColimitQuivers )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C = UnderlyingCategory( ColimitQuivers );
     
     Y = EmbeddingOfUnderlyingCategory( ColimitQuivers );
     
-    Yc = Y( C[name] );
+    c = C[name];
     
-    if (IsObjectInCategoryOfColimitQuivers( Yc ))
-        
-        SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInCategoryOfColimitQuivers( Yc ))
-        
-        if (CanCompute( ColimitQuivers, "IsMonomorphism" ))
-            IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( ColimitQuivers, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( ColimitQuivers, "IsEpimorphism" ))
-            IsEpimorphism( Yc );
-        end;
-        
-        if (CanCompute( ColimitQuivers, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
-        end;
-        
-        ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( ColimitQuivers, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
-        end;
-        
-    end;
+    Yc = Y( c );
     
     return Yc;
     

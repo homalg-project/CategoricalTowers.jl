@@ -103,6 +103,35 @@
         
     end );
     
+    ##
+    AddDecompositionOfMorphismInFinitelyGeneratedLinearCategory( kC,
+      function( kC, alpha )
+        local C;
+        
+        C = UnderlyingCategory( kC );
+        
+        ## the i-th generating morphism of kC is the image of the i-th generating morphism of C
+        return PairGAP( CoefficientsList( alpha ),
+                     List( SupportMorphisms( alpha ), m -> DecompositionOfMorphismInFinitelyGeneratedCategory( C, m ) ) );
+        
+    end );
+    
+    ## linearise the defining relations of C: the relation u == v becomes the linear relation u - v == 0
+    AddSetOfDefiningLinearRelationsOfLinearCategory( kC,
+      function( kC )
+        local k;
+        
+        k = UnderlyingRing( kC );
+        
+        return List( SetOfDefiningRelationsOfCategory( UnderlyingCategory( kC ) ), relation ->
+                     @NTupleGAP( 4,
+                             relation[1],
+                             relation[2],
+                             [ One( k ), MinusOne( k ) ],
+                             [ relation[3], relation[4] ] ) );
+        
+    end );
+    
     SetDefiningTripleOfUnderlyingQuiver( kC, DefiningTripleOfUnderlyingQuiver( C ) );
     
     if (CanCompute( C, "MorphismsOfExternalHom" ))

@@ -4,6 +4,43 @@
 # Implementations
 #
 
+## The input is a linear category B and the lists of the (1-based) positions of those objects resp. generating morphisms of B
+## which occur in the data tables of B. The objects and the generating morphisms which do not occur there must be zero.
+## The output is the 7th entry of the data tables of B:
+## the defining linear relations of B rewritten in terms of the remaining objects and generating morphisms,
+## or `fail` if B cannot compute its defining linear relations.
+## The identities of the removed objects and the words containing a removed generating morphism
+## are zero and are dropped from the relations.
+@BindGlobal( "DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY",
+  
+  function ( B, support_objs, support_gmors )
+    local relations;
+    
+    if (@not CanCompute( B, "SetOfDefiningLinearRelationsOfLinearCategory" ))
+        return fail;
+    end;
+    
+    relations = Filtered( SetOfDefiningLinearRelationsOfLinearCategory( B ),
+                         r -> 1 + r[1] in support_objs && 1 + r[2] in support_objs );
+    
+    relations = List( relations,
+                   function ( r )
+                     local positions;
+                     
+                     positions = Filtered( (1):(Length( r[4] )), i -> ForAll( r[4][i], j -> 1 + j in support_gmors ) );
+                     
+                     return @NTupleGAP( 4,
+                                    -1 + SafePosition( support_objs, 1 + r[1] ),
+                                    -1 + SafePosition( support_objs, 1 + r[2] ),
+                                    r[3][positions],
+                                    List( r[4][positions], word -> List( word, j -> -1 + SafePosition( support_gmors, 1 + j ) ) ) );
+                     
+                   end );
+    
+    return Filtered( relations, r -> @not IsEmpty( r[3] ) );
+    
+end );
+
 ##
 @BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY",
   
@@ -30,7 +67,7 @@
         is_admissible = fail;
     end;
     
-    return @NTupleGAP( 6,
+    return @NTupleGAP( 7,
               #coefficients_ring,
               UnderlyingRing( kC ),
               #quiver
@@ -46,14 +83,16 @@
               List( objs,
                 o -> List( gmors,
                   gm -> EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( kC, gm, IdentityMorphism( kC, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              #defining_linear_relations
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( kC, (1):(Length( objs )), (1):(Length( gmors )) ) );
     
 end );
 
 ##
 @BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY",
   
-  function ( quo_kC )
+  function ( quo_kC, keep_zero_objects, keep_zero_generating_morphisms )
     local kC, C, all_objs, support_objs, objs, all_gmors, support_gmors, gmors, q, is_admissible;
     
     if (@not HasRangeCategoryOfHomomorphismStructure( quo_kC ))
@@ -67,14 +106,27 @@ end );
     end;
     
     all_objs = SetOfObjects( quo_kC );
-    support_objs = PositionsProperty( all_objs, o -> @not IsZero( o ) );
+    
+    if (keep_zero_objects)
+        support_objs = (1):(Length( all_objs ));
+    else
+        support_objs = PositionsProperty( all_objs, o -> @not IsZero( o ) );
+    end;
+    
     objs = all_objs[support_objs];
     
-    all_gmors = SetOfGeneratingMorphisms( quo_kC );
-    support_gmors = PositionsProperty( all_gmors, m -> @not IsZero( m ) );
-    gmors = all_gmors[support_gmors];
-    
     q = UnderlyingQuiver( quo_kC );
+    
+    all_gmors = SetOfGeneratingMorphisms( quo_kC );
+    
+    if (keep_zero_generating_morphisms)
+        ## only the generating morphisms starting or ending at a removed object are removed
+        support_gmors = Filtered( (1):(Length( all_gmors )), j -> IndicesOfSources( q )[j] in support_objs && IndicesOfTargets( q )[j] in support_objs );
+    else
+        support_gmors = PositionsProperty( all_gmors, m -> @not IsZero( m ) );
+    end;
+    
+    gmors = all_gmors[support_gmors];
     
     if (Length( objs ) != Length( all_objs ) || Length( gmors ) != Length( all_gmors ))
       
@@ -94,7 +146,7 @@ end );
       
     end;
     
-    return @NTupleGAP( 6,
+    return @NTupleGAP( 7,
               #coefficients_ring,
               CommutativeSemiringOfLinearCategory( quo_kC ),
               #quiver
@@ -108,14 +160,16 @@ end );
               #hom_structure_gmors_objs
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( quo_kC, gm, IdentityMorphism( quo_kC, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              #defining_linear_relations
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( quo_kC, support_objs, support_gmors ) );
     
 end );
 
 ##
 @BindGlobal( "DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DATA_TABLES",
   
-  function ( qA )
+  function ( qA, keep_zero_objects, keep_zero_generating_morphisms )
     local A, all_objs, support_objs, objs, all_gmors, support_gmors, gmors, q, is_admissible;
     
     if (@not HasRangeCategoryOfHomomorphismStructure( qA ))
@@ -139,14 +193,27 @@ end );
     end;
     
     all_objs = List( SetOfObjects( A ), o -> ObjectConstructor( qA, o ) );
-    support_objs = PositionsProperty( all_objs, o -> @not IsZero( o ) );
+    
+    if (keep_zero_objects)
+        support_objs = (1):(Length( all_objs ));
+    else
+        support_objs = PositionsProperty( all_objs, o -> @not IsZero( o ) );
+    end;
+    
     objs = all_objs[support_objs];
     
-    all_gmors = List( SetOfGeneratingMorphisms( A ), m -> MorphismConstructor( qA, ObjectConstructor( qA, Source( m ) ), m, ObjectConstructor( qA, Target( m ) ) ) );
-    support_gmors = PositionsProperty( all_gmors, m -> @not IsZero( m ) );
-    gmors = all_gmors[support_gmors];
-    
     q = UnderlyingQuiver( A );
+    
+    all_gmors = List( SetOfGeneratingMorphisms( A ), m -> MorphismConstructor( qA, ObjectConstructor( qA, Source( m ) ), m, ObjectConstructor( qA, Target( m ) ) ) );
+    
+    if (keep_zero_generating_morphisms)
+        ## only the generating morphisms starting or ending at a removed object are removed
+        support_gmors = Filtered( (1):(Length( all_gmors )), j -> IndicesOfSources( q )[j] in support_objs && IndicesOfTargets( q )[j] in support_objs );
+    else
+        support_gmors = PositionsProperty( all_gmors, m -> @not IsZero( m ) );
+    end;
+    
+    gmors = all_gmors[support_gmors];
     
     if (Length( objs ) != Length( all_objs ) || Length( gmors ) != Length( all_gmors ))
       
@@ -166,16 +233,17 @@ end );
       
     end;
     
-    return @NTupleGAP( 6,
+    return @NTupleGAP( 7,
               CommutativeSemiringOfLinearCategory( A ),
               q,
               List( objs, s -> List( objs, t -> List( BasisOfExternalHom( qA, s, t ), m ->
-                List( DecompositionIndicesOfMorphismInAlgebroid( MorphismDatum( m ) )[1][2], index -> SafePosition( support_gmors, index ) ) ) ) ),
+                List( DecompositionOfMorphismInFinitelyGeneratedLinearCategory( A, MorphismDatum( qA, m ) )[2][1], index -> SafePosition( support_gmors, 1 + index ) ) ) ) ),
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( qA, IdentityMorphism( qA, o ), gm ) ) ) ) ),
               List( objs, o -> List( gmors, gm ->
                 EntriesOfHomalgMatrixAsListList( UnderlyingMatrix( HomomorphismStructureOnMorphisms( qA, gm, IdentityMorphism( qA, o ) ) ) ) ) ),
-              is_admissible );
+              is_admissible,
+              DEFINING_LINEAR_RELATIONS_FOR_DATA_TABLES_OF_LINEAR_CATEGORY( qA, support_objs, support_gmors ) );
     
 end );
 
@@ -183,7 +251,12 @@ end );
 @InstallMethod( DataTablesOfLinearCategory,
           [ IsCapCategory ],
           
-  function ( kC )
+  @FunctionWithNamedArguments(
+  [
+    [ "keep_zero_objects", false ],
+    [ "keep_zero_generating_morphisms", false ],
+  ],
+  function ( CAP_NAMED_ARGUMENTS, kC )
     local C;
     
     if (IsLinearClosure( kC ))
@@ -192,6 +265,7 @@ end );
           
         if ((IsPathCategory( C ) || IsQuotientOfPathCategory( C )) )
           
+          ## the objects and the generating morphisms of such a linear closure are never zero
           return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY, [ kC ] );
           
         end;
@@ -202,13 +276,15 @@ end );
         
         if (IsFpAlgebroidFromDataTables( C ))
             
-            return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DATA_TABLES, [ kC ] );
+            return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_ALGEBROID_FROM_DATA_TABLES,
+                           [ kC, keep_zero_objects, keep_zero_generating_morphisms ] );
             
         elseif (IsLinearClosure( C ))
             
             if (IsPathCategory( UnderlyingCategory( C ) ) || IsQuotientOfPathCategory( UnderlyingCategory( C ) ))
                 
-                return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY, [ kC ] );
+                return CallFuncListAtRuntime( DATA_TABLES_OF_CATEGORY_FOR_QUOTIENT_CATEGORY_OF_LINEAR_CLOSURE_OF_PATH_CATEGORY_OR_QUOTIENT_OF_PATH_CATEGORY,
+                               [ kC, keep_zero_objects, keep_zero_generating_morphisms ] );
                 
             end;
             
@@ -218,4 +294,4 @@ end );
     
     TryNextMethod( );
     
-end );
+end ) );

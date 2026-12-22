@@ -5,6 +5,8 @@ on:
     branches:
       - master
   pull_request:
+  schedule:
+    - cron: "0 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,7 +27,7 @@ jobs:
         # generated from .github/ci_test_groups.yml
         group:
           - group: "default"
-            files: ["CategoryFromDataTables.g.autogen.md", "CategoryFromNerveData.g.autogen.md", "Delta2.g.autogen.md", "FinQuiver.g.autogen.md", "HasFiniteNumberOfMacaulayMonomials.tst.autogen.md", "NerveTruncatedInDegree2AsFunctor.g.autogen.md", "PathCategory.g.autogen.md", "YonedaCompositionAsNaturalEpimorphism.g.autogen.md"]
+            files: ["CategoryFromDataTables.g.autogen.md", "CategoryFromNerveData.g.autogen.md", "Delta2.g.autogen.md", "FinQuiver.g.autogen.md", "HasFiniteNumberOfMacaulayMonomials.tst.autogen.md", "NerveTruncatedInDegree2AsFunctor.g.autogen.md", "PathCategory.g.autogen.md", "YonedaCompositionAsNaturalEpimorphism.g.autogen.md", "DecompositionOfMorphismInFinitelyGeneratedCategory.g.autogen.md", "IdentityOverlaps.tst.autogen.md"]
         julia-version:
           - '1.12'
           - '1.13'

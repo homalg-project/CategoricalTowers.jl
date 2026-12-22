@@ -100,41 +100,40 @@ end );
         [ IsString, IsAbelianClosureAsFreydOfCoFreydOfStrictAdditiveClosure ],
         
   function( name, AC )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C = UnderlyingCategory( AC );
     
     Y = EmbeddingOfUnderlyingCategory( AC );
     
-    Yc = Y( C[name] );
+    c = C[name];
     
-    if (IsObjectInFiniteStrictCoproductCompletion( Yc ))
-
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInFiniteStrictCoproductCompletion( Yc ))
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
+    
+    if (IsMorphismInAbelianClosureAsFreydOfCoFreydOfStrictAdditiveClosure( Yc ))
         
         if (CanCompute( AC, "IsMonomorphism" ))
             IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( AC, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
         end;
         
         if (CanCompute( AC, "IsEpimorphism" ))
             IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( AC, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( AC, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;

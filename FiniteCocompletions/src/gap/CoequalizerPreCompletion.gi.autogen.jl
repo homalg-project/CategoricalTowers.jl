@@ -413,44 +413,15 @@ end );
         [ IsString, IsCoequalizerPreCompletion ],
         
   function( name, Coeq )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C = UnderlyingCategory( Coeq );
     
     Y = EmbeddingOfUnderlyingCategory( Coeq );
     
-    Yc = Y( C[name] );
+    c = C[name];
     
-    if (IsObjectInCoequalizerPreCompletion( Yc ))
-        
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInCoequalizerPreCompletion( Yc ))
-        
-        if (CanCompute( Coeq, "IsMonomorphism" ))
-            IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( Coeq, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( Coeq, "IsEpimorphism" ))
-            IsEpimorphism( Yc );
-        end;
-        
-        if (CanCompute( Coeq, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
-        end;
-        
-        ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( Coeq, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
-        end;
-        
-    end;
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     return Yc;
     

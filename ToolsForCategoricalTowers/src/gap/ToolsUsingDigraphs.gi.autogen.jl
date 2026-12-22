@@ -13,10 +13,10 @@
       function( a, b )
         local bool;
         
-        bool = IsSubset( ListOfDefiningOperations( a ), ListOfDefiningOperations( b ) );
+        bool = IsSubset( ListOfDefiningOperations( b ), ListOfDefiningOperations( a ) );
         
-        if (IsBoundGlobal( a ))
-            return ( b in ListImpliedFilters( ValueGlobal( a ) ) ) || bool;
+        if (IsBoundGlobal( b ))
+            return ( a in ListImpliedFilters( ValueGlobal( b ) ) ) || bool;
         else
             return bool;
         end;
@@ -44,7 +44,7 @@ end );
     
     D = DigraphOfKnownDoctrines( );
     
-    return D.vertexlabels[DigraphTopologicalSort( D )];
+    return D.vertexlabels[Reversed( DigraphTopologicalSort( D ) )];
     
 end );
 
@@ -60,7 +60,7 @@ end );
     str = "//dot\n";
     
     Append( str, "digraph doctrines{\n" );
-    Append( str, "rankdir=LR\n" );
+    Append( str, "rankdir=RL\n" );
     Append( str, "node [shape=rect fontsize=12]\n" );
     
     for i in DigraphVertices( D )

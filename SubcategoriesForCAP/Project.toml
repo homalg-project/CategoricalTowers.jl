@@ -6,10 +6,10 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's SubcategoriesForCAP v2026.12-01
-version = "0.1.1"
+# Transpiled from GAP's SubcategoriesForCAP v2026.12-02
+version = "0.1.2"
 
-# Current dependencies of GAP's SubcategoriesForCAP v2026.12-01
+# Current dependencies of GAP's SubcategoriesForCAP v2026.12-02
 # NeededOtherPackages:
 #   GAPDoc >= 1.5
 #   CAP >= 2026.04-02
@@ -27,7 +27,7 @@ LocalesForCAP = "1a4f975e-c827-4943-8d73-13a8c91de15b"
 [extensions]
 
 [compat]
-CAP = "~0.8.17"
+CAP = "0.9"
 ToolsForCategoricalTowers = "~0.1.12"
 LocalesForCAP = "~0.1.0"
 MatricesForHomalg = "~0.1.6"

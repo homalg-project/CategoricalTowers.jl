@@ -1,4 +1,4 @@
-using Test, Documenter, LazyCategories
+using Test, Documenter, FinSetsForCAP, LazyCategories
 
 # doctest only the (comma-separated) docs/src files named in DOCTEST_FILES,
 # or all .md files in docs/src if unset, so CI can split doctests across several jobs

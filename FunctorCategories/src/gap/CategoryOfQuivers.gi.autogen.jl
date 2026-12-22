@@ -355,13 +355,15 @@ end );
         [ IsString, IsCategoryOfQuivers ],
         
   function ( name, category_of_quivers )
-    local F, Y, Yc;
+    local C, Y, c, Yc;
     
-    F = UnderlyingCategory( category_of_quivers );
+    C = UnderlyingCategory( category_of_quivers );
     
     Y = EmbeddingOfUnderlyingCategory( category_of_quivers );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, name / F ] );
+    c = name / C;
+    
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
     
     if (IsObjectInCategoryOfQuivers( Yc ))
         
@@ -373,22 +375,24 @@ end );
             IsMonomorphism( Yc );
         end;
         
-        if (CanCompute( category_of_quivers, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
         if (CanCompute( category_of_quivers, "IsEpimorphism" ))
             IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( category_of_quivers, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( category_of_quivers, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;

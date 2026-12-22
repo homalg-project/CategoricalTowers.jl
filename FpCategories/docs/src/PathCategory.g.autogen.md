@@ -19,7 +19,7 @@ julia> Display( C )
 A CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[x:0→0,s:0→1,
 a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ):
 
-17 primitive operations were used to derive 32 operations for this category
+19 primitive operations were used to derive 34 operations for this category
 which algorithmically
 * IsFinitelyPresentedCategory
 
@@ -77,11 +77,12 @@ julia> Display( qC )
 A CAP category with name PathCategory( FinQuiver( "q(0,1,2,3,4,5)[x:0→0,s:0→1,
 a:1→2,c:1→3,e:1→4,b:2→4,d:3→4,t:4→5,y:5→5]" ) ) / [ x^5 == x, y^5 == y^2 ]:
 
-24 primitive operations were used to derive 65 operations for this category
+26 primitive operations were used to derive 67 operations for this category
 which algorithmically
 * IsCategoryWithDecidableColifts
 * IsCategoryWithDecidableLifts
 * IsFiniteCategory
+* IsFinitelyPresentedCategory
 * IsEquippedWithHomomorphismStructure
 
 julia> "0" / qC

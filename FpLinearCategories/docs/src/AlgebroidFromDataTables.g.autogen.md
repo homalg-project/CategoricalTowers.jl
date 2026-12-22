@@ -41,6 +41,15 @@ julia> Perform( data_tables[4], Display )
 [ [  ], [  ], [  ], [ [ 1, 0, 0 ] ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 [ [  ], [  ], [  ], [  ], [ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ] ]
 
+julia> data_tables[6]
+fail
+
+julia> data_tables[7] == SetOfDefiningLinearRelationsOfLinearCategory( B )
+true
+
+julia> ViewObj( data_tables[7] )
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+
 julia> A = AlgebroidFromDataTables( data_tables )
 Q-algebroid( {0,1,2,3}[a:0→1,b:1→3,c:0→2,d:2→3,e:3→3] ) defined by
 4 objects and 5 generating morphisms
@@ -63,6 +72,15 @@ julia> Perform( SetOfGeneratingMorphisms( A ), Display )
 <1*c:(0) → (2)>
 <1*d:(2) → (3)>
 <1*e:(3) → (3)>
+
+julia> Display( data_tables[3][4][4] )
+[ [  ], [ 5 ], [ 5, 5 ] ]
+
+julia> Display( data_tables[4][4][5] )
+[ [ 0, 1, 0 ], [ 0, 0, 1 ], [ 0, 0, 0 ] ]
+
+julia> CoefficientsList( A["e"] ) == data_tables[4][4][5][1]
+true
 
 julia> HomStructure( A["0"], A["3"] )
 <A row module over Q of rank 6>
@@ -96,22 +114,22 @@ julia> Perform( SupportMorphisms( alpha ), Display )
 <1*a⋅b:(0) → (3)>
 <1*c⋅d⋅e^2:(0) → (3)>
 
-julia> Display( DecompositionIndicesOfMorphismInAlgebroid( alpha ) )
-[ [ 2, [ 1, 2 ] ], [ 3, [ 3, 4, 5, 5 ] ] ]
+julia> d = DecompositionOfMorphismInFinitelyGeneratedLinearCategory( alpha );
 
-julia> d = DecompositionOfMorphismInAlgebroid( alpha );
+julia> Display( d )
+[ [ 2, 3 ], [ [ 0, 1 ], [ 2, 3, 4, 4 ] ] ]
 
 julia> d[1][1]
 2
 
-julia> Perform( d[1][2], Display )
+julia> Perform( SetOfGeneratingMorphisms( A )[1 + d[2][1]], Display )
 <1*a:(0) → (1)>
 <1*b:(1) → (3)>
 
-julia> d[2][1]
+julia> d[1][2]
 3
 
-julia> Perform( d[2][2], Display )
+julia> Perform( SetOfGeneratingMorphisms( A )[1 + d[2][2]], Display )
 <1*c:(0) → (2)>
 <1*d:(2) → (3)>
 <1*e:(3) → (3)>
@@ -137,6 +155,11 @@ julia> o2 =  RandomObject( add_A, [ [ 5 ], [ 1 ] ] );
 julia> f = RandomMorphism( o1, o2, 20 );
 
 julia> HomStructure( o1, o2, HomStructure( f ) ) == f
+true
+
+julia> g = RandomMorphism( o2, o1, 20 );
+
+julia> PreCompose( 2*f, PreCompose( 3*g, 4*f ) ) == PreCompose( PreCompose( 12*f, g ), 2*f )
 true
 
 julia> IsZeroForMorphisms( PreCompose( f, WeakCokernelProjection( f ) ) )
@@ -173,6 +196,31 @@ julia> w = RandomMorphism( T, T, 5 );
 julia> HomStructure( PreCompose( [ u, v, w ] ) ) == PreCompose( HomStructure( v ), HomStructure( u, w ) )
 true
 
+julia> ViewObj( SetOfDefiningLinearRelations( A ) )
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+
+julia> A_fail = AlgebroidFromDataTables(
+                          @Concatenation( data_tables[(1):(6)], [ fail ] ) );
+
+julia> Perform( SetOfDefiningLinearRelations( A_fail ), Display )
+[ 0, 3, [ 1 ], [ [ 0, 1, 4, 4, 4 ] ] ]
+[ 0, 3, [ 1 ], [ [ 2, 3, 4, 4, 4 ] ] ]
+[ 1, 3, [ 1 ], [ [ 1, 4, 4, 4 ] ] ]
+[ 2, 3, [ 1 ], [ [ 3, 4, 4, 4 ] ] ]
+[ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ]
+
+julia> ViewObj( SetOfDefiningLinearRelations( OppositeOfObjectFiniteCategory( A ) ) )
+[ [ 3, 3, [ 1 ], [ [ 4, 4, 4 ] ] ] ]
+
+julia> A_5 = AlgebroidFromDataTables( data_tables[(1):(5)] );
+
+julia> CategoryDatum( A_5 )[[ 6, 7 ]] == [ fail, fail ]
+true
+
+julia> OppositeOfObjectFiniteCategory( A_5 )
+Q-algebroid( {0,1,2,3}[a:1→0,b:3→1,c:2→0,d:3→2,e:3→3] ) defined by
+4 objects and 5 generating morphisms
+
 julia> AA = TensorProductOfAlgebroids( A, A )
 Q-algebroid( {0⊗0,0⊗1,0⊗2,..,3⊗1,3⊗2,3⊗3}[0⊗a:0⊗0→0⊗1,0⊗b:0⊗1→0⊗3,
 0⊗c:0⊗0→0⊗2,..,e⊗1:3⊗1→3⊗1,e⊗2:3⊗2→3⊗2,e⊗3:3⊗3→3⊗3] ) defined
@@ -204,5 +252,24 @@ julia> w = RandomMorphism( o, o, 15 );
 
 julia> HomStructure( PreCompose( [ u, v, w ] ) ) == PreCompose( HomStructure( v ), HomStructure( u, w ) )
 true
+
+julia> kC = k[PathCategory( FinQuiver( "q(u,v)[a:u->v,b:u->v]" ) )];
+
+julia> A_ab = AlgebroidFromDataTables( kC / [ kC.a - 3 * kC.b ] )
+Q-algebroid( {u,v}[a:u→v,b:u→v] ) defined by
+2 objects and 2 generating morphisms
+
+julia> Display( DecompositionIndicesOfBasesElements( A_ab ) )
+[ [ [ [  ] ], [ [ 2 ] ] ], [ [  ], [ [  ] ] ] ]
+
+julia> Perform( SetOfGeneratingMorphisms( A_ab ), Display )
+<3*b:(u) → (v)>
+<1*b:(u) → (v)>
+
+julia> A_ab["a"] == 3 * A_ab["b"]
+true
+
+julia> ViewObj( SetOfDefiningLinearRelations( A_ab ) )
+[ [ 0, 1, [ 1, -3 ], [ [ 0 ], [ 1 ] ] ] ]
 
 ```

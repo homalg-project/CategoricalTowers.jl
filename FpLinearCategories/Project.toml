@@ -5,13 +5,13 @@ authors = [
 	"Kamal Saleh <kamal.saleh@uni-siegen.de>"
 ]
 
-# Transpiled from GAP's FpLinearCategories v2026.12-01
-version = "0.2.8"
+# Transpiled from GAP's FpLinearCategories v2026.12-08
+version = "0.2.9"
 
-# Current dependencies of GAP's FpLinearCategories v2026.12-01
+# Current dependencies of GAP's FpLinearCategories v2026.12-08
 # NeededOtherPackages:
-#   CAP >= 2026.07-03
-#   FpCategories >= 2026.09-02
+#   CAP >= 2026.12-15
+#   FpCategories >= 2026.12-08
 #   QuotientCategories >= 2026.04-01
 #   LinearClosuresForCAP >= 2026.06-01
 #   AdditiveClosuresForCAP >= 2026.04-02
@@ -40,14 +40,14 @@ FreydCategoriesForCAP = "cec356e3-7627-4f73-8308-af32cbf46c2b"
 [compat]
 julia = "1.11, 1.12"
 MatricesForHomalg = "~0.1.5"
-CAP = "~0.8.17"
+CAP = "~0.9.1"
 MonoidalCategories = "~0.2.12, 0.3"
 CartesianCategories = "~0.3.12, 0.4"
 ToolsForCategoricalTowers = "~0.1.12"
 Toposes = "~0.1.14"
 FinSetsForCAP = "0.4"
 QuotientCategories = "~0.2.6"
-FpCategories = "~0.1.18"
+FpCategories = "~0.1.19"
 LinearClosuresForCAP = "0.2"
 AdditiveClosuresForCAP = "0.2"
 LinearAlgebraForCAP = "0.2"

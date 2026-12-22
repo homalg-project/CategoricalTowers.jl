@@ -227,43 +227,19 @@ end );
         [ IsString, IsFiniteColimitCompletionWithStrictCoproducts ],
         
   function( name, C_hat )
-    local C, Yc;
+    local C, c, Yc;
     
     C = UnderlyingCategory( C_hat );
     
-    Yc = C[name];
+    c = C[name];
     
-    if (IsCapCategoryObject( Yc ))
+    if (IsCapCategoryObject( c ))
         
-        Yc = AsColimitCompletionObject( C_hat, Yc );
+        Yc = AsColimitCompletionObject( C_hat, c );
         
-        SetIsProjective( Yc, true );
+    elseif (IsCapCategoryMorphism( c ))
         
-    elseif (IsCapCategoryMorphism( Yc ))
-        
-        Yc = AsColimitCompletionMorphism( C_hat, Yc );
-        
-        if (CanCompute( C_hat, "IsMonomorphism" ))
-            IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( C_hat, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( C_hat, "IsEpimorphism" ))
-            IsEpimorphism( Yc );
-        end;
-        
-        if (CanCompute( C_hat, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
-        end;
-        
-        ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( C_hat, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
-        end;
+        Yc = AsColimitCompletionMorphism( C_hat, c );
         
     end;
     

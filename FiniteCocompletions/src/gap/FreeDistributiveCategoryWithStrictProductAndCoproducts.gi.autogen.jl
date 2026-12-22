@@ -93,20 +93,17 @@ end );
         [ IsString, IsFreeDistributiveCategoryWithStrictProductAndCoproducts ],
         
   function( name, DC )
-    local C, Y, Yc;
+    local C, Y, c, Yc;
     
     C = UnderlyingCategory( DC );
     
     Y = EmbeddingOfUnderlyingCategory( DC );
     
-    Yc = Y( C[name] );
+    c = C[name];
     
-    if (IsObjectInFiniteStrictCoproductCompletion( Yc ))
-
-        #TODO: is this true?
-        #SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInFiniteStrictCoproductCompletion( Yc ))
+    Yc = Y( c );
+    
+    if (IsMorphismInFiniteStrictCoproductCompletion( Yc ))
         
         if (CanCompute( DC, "IsMonomorphism" ))
             IsMonomorphism( Yc );

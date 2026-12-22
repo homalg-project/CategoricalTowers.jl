@@ -95,40 +95,40 @@ end );
         [ IsString, IsAbelianClosure ],
         
   function( name, abelian_closure )
-    local  F, Y, Yc;
+    local  C, Y, c, Yc;
     
-    F = UnderlyingCategory( abelian_closure );
+    C = UnderlyingCategory( abelian_closure );
     
     Y = EmbeddingOfUnderlyingCategory( abelian_closure );
     
-    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, F[name] ] );
+    c = C[name];
     
-    if (IsObjectInAbelianClosure( Yc ))
-        
-        SetIsProjective( Yc, true );
-        
-    elseif (IsMorphismInAbelianClosure( Yc ))
+    Yc = CallFuncListAtRuntime( ApplyFunctor, [ Y, c ] );
+    
+    if (IsMorphismInAbelianClosure( Yc ))
         
         if (CanCompute( abelian_closure, "IsMonomorphism" ))
             IsMonomorphism( Yc );
-        end;
-        
-        if (CanCompute( abelian_closure, "IsSplitMonomorphism" ))
-            IsSplitMonomorphism( Yc );
         end;
         
         if (CanCompute( abelian_closure, "IsEpimorphism" ))
             IsEpimorphism( Yc );
         end;
         
-        if (CanCompute( abelian_closure, "IsSplitEpimorphism" ))
-            IsSplitEpimorphism( Yc );
+        ## split mono/epi are preserved by any functor and reflected by fully faithful functors
+        
+        if (CanCompute( C, "IsSplitMonomorphism" ))
+            SetIsSplitMonomorphism( Yc, IsSplitMonomorphism( c ) );
+        end;
+        
+        if (CanCompute( C, "IsSplitEpimorphism" ))
+            SetIsSplitEpimorphism( Yc, IsSplitEpimorphism( c ) );
         end;
         
         ## IsIsomorphism == IsSplitMonomorphism and IsSplitEpimorphism
-        ## we add this here in case the logic is deactivated
-        if (CanCompute( abelian_closure, "IsIsomorphism" ))
-            IsIsomorphism( Yc );
+        ## we add this here in case the logic is deactivated:
+        if (CanCompute( C, "IsIsomorphism" ))
+            SetIsIsomorphism( Yc, IsIsomorphism( c ) );
         end;
         
     end;

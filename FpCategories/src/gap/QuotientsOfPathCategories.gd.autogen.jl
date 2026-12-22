@@ -48,9 +48,6 @@
 #! @Returns a dense list
 @DeclareAttribute( "DefiningRelations", IsQuotientOfPathCategory );
 
-@DeclareAttribute( "RelationsAmongGeneratingMorphisms",
-        IsQuotientOfPathCategory );
-
 #! @Description
 #!  Returns the reduced Groebner basis of the underlying two-sided ideal of morphisms.
 #! @Arguments qC
